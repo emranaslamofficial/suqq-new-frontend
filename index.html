@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#ff6712" />
+<title>souqly — Orange Friday | Online Shopping UAE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Cairo:wght@500;700;900&display=swap" rel="stylesheet" />
+<script>document.documentElement.dataset.theme = localStorage.getItem("souqly-theme") || "light";</script>
+<style>
+/* =========================================================
+   THEME
+   ========================================================= */
+:root{
+  --brand:#ff6712; --brand-deep:#f04d00; --brand-hot:#ff3d00; --brand-soft:#fff1e6; --brand-glow:rgba(255,103,18,.4);
+  --red:#e8111f; --red-deep:#a10d16; --ink:#191919; --green:#16a34a; --purple:#5b2bd6; --star:#16a34a;
+  --bg:#ffffff; --surface:#ffffff; --soft:#f6f6f8; --soft-2:#ededf0; --text:#191919; --muted:#6b7280; --line:#e9e9ee;
+  --shadow-sm:0 1px 3px rgba(16,24,40,.08); --shadow:0 14px 30px -10px rgba(16,24,40,.22); --shadow-brand:0 10px 24px -8px var(--brand-glow);
+  --r:16px; --ease:cubic-bezier(.2,.8,.2,1);
+}
+[data-theme=dark]{
+  --bg:#0e0e10; --surface:#17171a; --soft:#1f1f23; --soft-2:#2a2a2f; --text:#f4f4f5; --muted:#a1a1aa; --line:#2a2a2f;
+  --brand-soft:#2a1a10; --shadow:0 14px 30px -10px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Geist,system-ui,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;overflow-x:hidden}
+[dir=rtl] body{font-family:Cairo,Geist,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+svg{flex-shrink:0}
+.wrap{max-width:1440px;margin:0 auto;padding:0 24px}
+.no-sb{scrollbar-width:none}.no-sb::-webkit-scrollbar{display:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:8px}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- reusable loud bits ---------- */
+.ribbon{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:900;font-size:19px;letter-spacing:.2px;text-transform:uppercase;padding:6px 14px;border:2.5px solid #fff;box-shadow:0 0 0 2.5px var(--red),4px 4px 0 2.5px rgba(0,0,0,.18);line-height:1.1}
+.ribbon.dark{background:#111;box-shadow:0 0 0 2.5px #111,4px 4px 0 2.5px rgba(0,0,0,.18)}
+.ribbon small{font-size:13px;font-weight:700;opacity:.9}
+.sticker{display:inline-block;font-weight:900;line-height:.92;text-transform:uppercase;letter-spacing:-1px;color:#fff;-webkit-text-stroke:2px var(--red-deep);paint-order:stroke fill;text-shadow:0 4px 0 var(--red-deep),0 10px 22px rgba(0,0,0,.25);transform:rotate(-4deg)}
+.sticker .blk{display:inline-block;background:var(--red);color:#ffe14d;-webkit-text-stroke:0;text-shadow:none;padding:4px 10px 2px;margin-top:6px;box-shadow:0 5px 0 var(--red-deep);border-radius:6px;transform:rotate(2deg)}
+.burst{position:absolute;display:grid;place-items:center;text-align:center;font-weight:900;line-height:.95;color:#ffe14d;background:var(--red);clip-path:polygon(50% 0%,61% 11%,75% 4%,79% 19%,95% 21%,90% 36%,100% 50%,90% 64%,95% 79%,79% 81%,75% 96%,61% 89%,50% 100%,39% 89%,25% 96%,21% 81%,5% 79%,10% 64%,0% 50%,10% 36%,5% 21%,21% 19%,25% 4%,39% 11%);animation:spin 14s linear infinite;z-index:3}
+.burst span{animation:spin 14s linear infinite reverse;display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rays{background:repeating-conic-gradient(from 0deg at var(--rx,72%) var(--ry,62%),rgba(255,255,255,.13) 0 9deg,transparent 9deg 18deg)}
+.bob{animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -8px}}
+.pop-in{animation:popin .5s var(--ease) both}
+@keyframes popin{from{opacity:0;transform:scale(.9) translateY(10px)}}
+.marquee{overflow:hidden;white-space:nowrap;direction:ltr}
+.marquee > div{display:inline-flex;gap:34px;padding-inline-end:34px;animation:mq 28s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* =========================================================
+   TICKER + HEADER
+   ========================================================= */
+.ticker{background:#111;color:#fff;font-size:12.5px;font-weight:700;height:32px;display:flex;align-items:center}
+.ticker b{color:var(--brand)}
+.ticker span{display:inline-flex;align-items:center;gap:8px}
+header{position:sticky;top:0;z-index:60;transition:box-shadow .25s}
+header.scrolled{box-shadow:0 8px 24px -12px rgba(0,0,0,.35)}
+.top{background:var(--brand);color:#111}
+.top .wrap{display:flex;align-items:center;gap:16px;height:70px}
+.burger{display:none}
+.logo{display:flex;align-items:center;gap:7px;font-weight:900;font-size:29px;letter-spacing:-1.4px;color:#111}
+.logo .mark{width:36px;height:36px;border-radius:11px;background:#111;color:var(--brand);display:grid;place-items:center;font-size:23px;transform:rotate(-6deg)}
+.deliver{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:12px;font-size:14px;white-space:nowrap}
+.deliver:hover{background:rgba(0,0,0,.08)}
+.deliver small{display:block;font-size:11px;opacity:.75;line-height:1.1}
+.search-wrap{flex:1;min-width:0;position:relative}
+.search{display:flex;align-items:center;gap:10px;height:46px;background:#fff;color:#111;border-radius:12px;padding:0 5px 0 14px;border:2px solid transparent;transition:border-color .2s,box-shadow .2s}
+.search.focus{border-color:#111;box-shadow:0 0 0 4px rgba(0,0,0,.12)}
+.search .ic{width:20px;height:20px;color:#666}
+.search input{flex:1;min-width:0;width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:#111}
+.search input::placeholder{color:#888}
+.search .tool{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#666}
+.search .tool:hover{background:#f1f1f3}
+.search .tool.rec{background:var(--red);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(232,17,31,.25)}}
+.search .go{height:36px;padding:0 18px;border-radius:9px;background:#111;color:#fff;font-weight:800;font-size:14px}
+.suggest{position:absolute;top:54px;left:0;right:0;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px;display:none;z-index:5}
+.suggest.open{display:block;animation:popin .2s var(--ease)}
+.suggest h6{font-size:11.5px;color:var(--muted);font-weight:800;margin:4px 4px 8px;text-transform:uppercase;letter-spacing:.6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:13px}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.s-item{display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;font-size:14px}
+.s-item:hover{background:var(--soft)}
+.s-item img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.s-item span{flex:1}.s-item b{font-size:13px}
+.s-item mark{background:var(--brand-soft);color:var(--brand-deep);border-radius:3px;padding:0 2px}
+.tools{display:flex;align-items:center;gap:2px}
+.ib{height:42px;min-width:40px;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;position:relative;font-size:14px;font-weight:700;white-space:nowrap}
+.ib:hover{background:rgba(0,0,0,.08)}
+.ib .ic{width:21px;height:21px}
+.badge{position:absolute;top:2px;inset-inline-start:22px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#111;color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;border:2px solid var(--brand)}
+.badge[hidden]{display:none}
+.badge.pop{animation:bpop .4s}
+@keyframes bpop{50%{transform:scale(1.45)}}
+.theme-ic-dark{display:none}
+[data-theme=dark] .theme-ic-light{display:none}
+[data-theme=dark] .theme-ic-dark{display:block}
+.nav{background:var(--surface);border-bottom:1px solid var(--line);position:relative}
+.nav .wrap{display:flex;align-items:center;gap:8px;height:48px}
+.allcat{display:flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:10px;background:var(--soft);font-weight:800;font-size:14px;white-space:nowrap}
+.allcat:hover,.allcat.on{background:#111;color:#fff}
+.allcat .ic{width:18px;height:18px}
+.cats{display:flex;gap:0;overflow-x:auto;flex:1;scroll-behavior:smooth;font-size:14.5px;font-weight:600;white-space:nowrap}
+.cats a{padding:13px 11px;position:relative}
+.cats a::after{content:"";position:absolute;left:11px;right:11px;bottom:0;height:3px;border-radius:3px;background:var(--brand);transform:scaleX(0);transition:transform .2s}
+.cats a:hover::after,.cats a.on::after{transform:scaleX(1)}
+.cats a.hot{color:var(--red);font-weight:900}
+.navarrow{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0}
+.member{display:flex;align-items:center;gap:6px;border:1.5px solid var(--brand);border-radius:20px;padding:5px 12px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.member b{background:#111;color:var(--brand);border-radius:10px;padding:1px 8px;font-style:italic;font-weight:900}
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -20px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(-8px);transition:.22s var(--ease);z-index:5}
+.mega.open{opacity:1;visibility:visible;transform:none}
+.mega .wrap{display:grid;grid-template-columns:240px 1fr 300px;gap:28px;padding-top:20px;padding-bottom:24px;height:auto}
+.m-list{border-inline-end:1px solid var(--line);padding-inline-end:12px;max-height:380px;overflow:auto}
+.m-list a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;font-size:14px;font-weight:600}
+.m-list a img{width:30px;height:30px;border-radius:8px;object-fit:cover}
+.m-list a.on,.m-list a:hover{background:var(--brand-soft);color:var(--brand-deep)}
+.m-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-content:start}
+.m-cols h5{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:8px}
+.m-cols a{display:block;font-size:14px;padding:5px 0}
+.m-cols a:hover{color:var(--brand)}
+.m-promo{border-radius:var(--r);overflow:hidden;position:relative;min-height:240px;background-size:cover;background-position:center}
+.m-promo div{position:absolute;inset:auto 0 0 0;padding:18px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.m-promo b{display:block;font-size:20px;font-weight:900}
+
+/* =========================================================
+   HERO GRID
+   ========================================================= */
+.hero{display:grid;grid-template-columns:1.55fr 1fr 1fr 1.45fr;gap:12px;margin-top:14px;height:380px}
+.hero > *,.hcol > *{min-width:0;min-height:0}
+.tile{border-radius:var(--r);overflow:hidden;position:relative;display:block;transition:transform .25s var(--ease),box-shadow .25s;isolation:isolate}
+.tile:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.slider{position:relative;border-radius:var(--r);overflow:hidden;touch-action:pan-y;isolation:isolate}
+.slides{display:flex;height:100%;transition:transform .7s var(--ease)}
+.slide{min-width:100%;height:100%;position:relative;padding:22px 22px 0;overflow:hidden;display:flex;flex-direction:column}
+.slide .sticker{font-size:50px;margin-top:4px;align-self:flex-start}
+.slide .sub{font-weight:900;font-size:22px;margin-top:14px;line-height:1.15;max-width:48%;position:relative;z-index:3;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.slide .sub em{font-style:normal;background:#111;color:#fff;padding:2px 8px;border-radius:6px}
+.slide .pics{position:absolute;inset-inline-end:10px;bottom:46px;width:50%;height:50%}
+.pics img{position:absolute;object-fit:cover;border-radius:16px;border:4px solid #fff;box-shadow:0 18px 30px -12px rgba(0,0,0,.45)}
+.pics .p1{width:52%;height:100%;inset-inline-start:24%;top:0;z-index:2}
+.pics .p2{width:38%;height:70%;inset-inline-start:0;top:16%;transform:rotate(-8deg)}
+.pics .p3{width:38%;height:70%;inset-inline-end:0;top:20%;transform:rotate(8deg)}
+.slide .drops{position:absolute;left:0;right:0;bottom:0;height:34px;background:var(--red);color:#ffe14d;font-weight:900;font-size:14px;display:flex;align-items:center;transform:none;z-index:4;letter-spacing:.3px}
+.slide .drops > div{animation-duration:12s}
+.slide.on .anim{animation:popin .6s var(--ease) both}
+.slide.on .anim:nth-child(2){animation-delay:.08s}
+.slide.on .anim:nth-child(3){animation-delay:.16s}
+.dots{position:absolute;bottom:44px;inset-inline-start:22px;display:flex;gap:5px;z-index:5}
+.dots i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.55);cursor:pointer;transition:width .3s,background .3s}
+.dots i.on{width:22px;background:#fff}
+.pause{position:absolute;bottom:42px;inset-inline-start:80px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:10px;display:grid;place-items:center;z-index:5}
+.coupon-tile{padding:16px 14px;display:flex;flex-direction:column}
+.coupon-tile > *:not(.cimg){position:relative;z-index:1}
+.tag{display:inline-block;font-size:11px;font-weight:900;padding:4px 9px;border-radius:7px;align-self:flex-start}
+.coupon-tile h3{font-size:28px;line-height:1;font-weight:900;margin-top:10px;letter-spacing:-.8px}
+.coupon-tile p{font-size:13px;font-weight:700;margin-top:6px}
+.code{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:700;background:#fff;color:#111;padding:6px 10px;border-radius:8px;align-self:flex-start;border:1.5px dashed #111;cursor:copy}
+.code b{font-weight:900}
+.code.dark{background:#111;color:#fff;border-color:#555}
+.cimg{position:absolute;left:0;right:0;bottom:0;height:52%;object-fit:cover;z-index:0;transition:transform .5s var(--ease)}
+.tile:hover .cimg{transform:scale(1.06)}
+.tc{position:absolute!important;inset-inline-start:12px;bottom:8px;font-size:9px;color:#fff;opacity:.85;text-shadow:0 1px 2px #000;z-index:2}
+.hcol{display:grid;grid-template-rows:.62fr 1.38fr;gap:12px}
+.bank{background:linear-gradient(110deg,#c8102e,#6d0716);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bank .card3d{width:96px;height:62px;border-radius:9px;background:linear-gradient(135deg,#ffb36b,#ff6712 45%,#111);box-shadow:0 12px 20px -8px rgba(0,0,0,.6);transform:rotate(-10deg);position:relative;flex-shrink:0}
+.bank .card3d::before{content:"";position:absolute;left:10px;top:18px;width:18px;height:13px;border-radius:3px;background:#ffd27a}
+.bank .card3d::after{content:"souqly";position:absolute;right:8px;bottom:6px;font-weight:900;font-size:11px;color:#fff}
+.lowest{background:#111;color:#fff;padding:22px;display:flex;flex-direction:column}
+.lowest > *:not(.limg){position:relative;z-index:1}
+.lowest .limg{position:absolute;inset-inline-end:0;bottom:0;width:55%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%);z-index:0}
+[dir=rtl] .lowest .limg{-webkit-mask-image:linear-gradient(-90deg,transparent,#000 35%);mask-image:linear-gradient(-90deg,transparent,#000 35%)}
+.lowest h3{font-size:32px;font-weight:900;line-height:1;letter-spacing:-1px}
+.lowest h3 span{color:var(--brand)}
+.lowest p{font-size:14px;opacity:.8;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:auto;height:42px;padding:0 18px;border-radius:21px;background:var(--brand);color:#fff;font-weight:900;font-size:14px;box-shadow:var(--shadow-brand);transition:gap .2s}
+.btn:hover{gap:14px}
+.btn.dark{background:#111;box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
+.btn.white{background:#fff;color:#111}
+
+/* category strip */
+.strip{background:linear-gradient(180deg,#fff3e6,#ffe6cf);border-radius:var(--r);margin-top:12px;padding:14px 8px;position:relative}
+[data-theme=dark] .strip{background:linear-gradient(180deg,#2a1a10,#21150d)}
+.strip-row{display:flex;gap:12px;overflow-x:auto;scroll-behavior:smooth;padding:4px 34px}
+.cat{flex:0 0 auto;width:90px;text-align:center;font-size:12px;font-weight:700;line-height:1.2}
+.cat .th{width:90px;height:90px;border-radius:14px;background:#fff;position:relative;overflow:hidden;border:2px solid #ffd3ad;margin-bottom:6px;transition:transform .2s,border-color .2s}
+.cat:hover .th{transform:translateY(-3px);border-color:var(--brand)}
+.cat .th img{width:100%;height:100%;object-fit:cover}
+.cat .off{position:absolute;left:0;right:0;bottom:0;background:var(--red);color:#fff;font-size:9.5px;font-weight:900;padding:3px 0}
+.cat.sale .th{border-color:var(--red);background:var(--brand)}
+.cat.sale .th b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;line-height:.95;font-weight:900;-webkit-text-stroke:1px var(--red-deep);paint-order:stroke fill;transform:rotate(-6deg);text-transform:uppercase;padding-bottom:12px}
+.arrow{position:absolute;top:50%;translate:0 -50%;width:38px;height:38px;border-radius:50%;background:var(--surface);color:var(--text);box-shadow:var(--shadow);display:grid;place-items:center;z-index:3;font-size:18px;transition:opacity .2s}
+.arrow:disabled{opacity:0;pointer-events:none}
+.arrow.l{left:-6px}.arrow.r{right:-6px}
+
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+section{margin-top:26px}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.shop-btn{background:#111;color:#fff;font-weight:800;font-size:13.5px;padding:10px 16px;border-radius:10px;white-space:nowrap;transition:background .2s}
+.shop-btn:hover{background:var(--brand)}
+[data-theme=dark] .shop-btn{background:#fff;color:#111}
+.rel{position:relative}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-behavior:smooth;padding:4px 2px 8px}
+
+/* triple */
+.triple{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px}
+.panel{background:var(--soft);border-radius:var(--r);padding:14px}
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.rs{background:var(--surface);border-radius:12px;overflow:hidden;transition:box-shadow .2s}
+.rs:hover{box-shadow:var(--shadow)}
+.rs .im{height:118px;overflow:hidden;position:relative}
+.rs .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.rs:hover .im img{transform:scale(1.08)}
+.rs b{display:block;font-size:14px;font-weight:800;padding:8px 10px 0}
+.rs small{display:block;font-size:11.5px;color:var(--muted);padding:0 10px 10px}
+.megadeals{background:var(--brand);border-radius:var(--r);padding:14px;position:relative;overflow:hidden}
+.megadeals::before{content:"";position:absolute;inset:0;--rx:90%;--ry:0%}
+.megadeals .ribbon{position:relative}
+.md-head{display:flex;justify-content:space-between;align-items:center;position:relative}
+.md-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;position:relative}
+.md{background:var(--surface);border-radius:12px;padding:8px;position:relative}
+.md .lbl{position:absolute;top:0;inset-inline-end:0;font-size:10.5px;font-weight:800;color:#fff;padding:3px 10px;border-radius:0 12px 0 10px;z-index:2}
+[dir=rtl] .md .lbl{border-radius:12px 0 10px 0}
+.md .im{aspect-ratio:1.3/1;border-radius:8px;overflow:hidden;background:var(--soft);position:relative;margin-top:14px}
+.md .im img{width:100%;height:100%;object-fit:cover}
+.md p{font-size:12px;font-weight:600;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md .pr{font-size:15px;font-weight:900;margin-top:2px}
+.md .pr s{font-size:11px;color:var(--muted);font-weight:500;margin-inline-start:4px}
+.focus{display:grid;gap:10px;margin-top:14px}
+.fc{height:158px;border-radius:12px;overflow:hidden;position:relative;color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:flex-end}
+.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.fc::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75),transparent 75%)}
+.fc:hover img{transform:scale(1.06)}
+.fc > *:not(img){position:relative;z-index:1}
+.fc b{font-size:21px;font-weight:900;line-height:1.05}
+.fc small{font-size:12px;opacity:.9;margin-top:3px}
+.fc .price-pop{position:absolute;top:12px;inset-inline-end:12px;z-index:2;background:#ffe14d;color:var(--red);font-weight:900;font-size:13px;padding:6px 10px;border-radius:10px;transform:rotate(6deg);box-shadow:0 6px 12px -4px rgba(0,0,0,.5)}
+
+/* product card (noon-style) */
+.p-card{flex:0 0 204px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;position:relative;transition:box-shadow .25s,transform .25s var(--ease)}
+.p-card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.p-img{aspect-ratio:1/1;border-radius:9px;background:var(--soft);position:relative;overflow:hidden}
+.p-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.p-card:hover .p-img img{transform:scale(1.07)}
+.best{position:absolute;top:0;inset-inline-start:0;background:#38404d;color:#fff;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:9px 0 9px 0;z-index:2}
+[dir=rtl] .best{border-radius:0 9px 0 9px}
+.heart{position:absolute;top:7px;inset-inline-end:7px;width:32px;height:32px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;box-shadow:var(--shadow-sm);z-index:2;transition:transform .15s}
+.heart .ic{width:17px;height:17px}
+.heart:active{transform:scale(.8)}
+.heart.on{color:var(--red)}.heart.on .ic{fill:var(--red)}
+.qty{position:absolute;bottom:7px;inset-inline-end:7px;height:34px;min-width:34px;border-radius:9px;background:#fff;color:#111;display:flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.2);overflow:hidden;font-weight:900;z-index:2}
+.qty button{width:34px;height:34px;font-size:21px;font-weight:500}
+.qty span{min-width:16px;text-align:center;font-size:13px}
+.qty.has{background:var(--brand);color:#fff}
+.p-name{font-size:13px;line-height:1.35;margin-top:8px;height:35px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rating{display:flex;align-items:center;gap:4px;font-size:12px;margin-top:4px;color:var(--muted)}
+.rating b{color:var(--text)}
+.rating .st{color:var(--star)}
+.price{margin-top:4px;font-size:12px;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 5px}
+.price b{font-size:17px;font-weight:900}
+.price s{color:var(--muted)}
+.price .pct{color:var(--green);font-weight:800}
+.chiprow{margin-top:7px;display:flex;gap:4px;flex-wrap:wrap;min-height:20px}
+.xp{display:inline-flex;align-items:center;height:20px;border-radius:5px;overflow:hidden;font-size:10.5px;font-weight:900}
+.xp i{font-style:italic;background:var(--brand);color:#111;padding:0 6px;height:100%;display:flex;align-items:center}
+.xp span{background:#111;color:#fff;padding:0 6px;height:100%;display:flex;align-items:center;font-style:italic}
+[data-theme=dark] .xp span{background:#fff;color:#111}
+.fast{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:5px;background:var(--purple);color:#fff;font-size:10px;font-weight:800}
+.sold{height:6px;background:var(--soft-2);border-radius:3px;margin-top:7px;overflow:hidden}
+.sold i{display:block;height:100%;background:linear-gradient(90deg,#ffb347,var(--red));border-radius:3px}
+.sold-t{font-size:11px;color:var(--red);font-weight:800;margin-top:3px}
+
+/* clearance band */
+.band{border-radius:var(--r);padding:16px;position:relative;overflow:hidden}
+.band.orange{background:var(--brand)}
+.band.pink{background:linear-gradient(180deg,#ffe4ee,#ffd3e3)}
+[data-theme=dark] .band.pink{background:#2b1520}
+.band .p-card{border-color:transparent}
+
+/* deals of the day */
+.dotd{background:#111;color:#fff;border-radius:22px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px;position:relative;overflow:hidden}
+.dotd::before{content:"";position:absolute;width:640px;height:640px;left:-200px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(255,103,18,.55),transparent 60%)}
+.dotd > *{position:relative;z-index:1}
+.dotd h2{font-size:38px;font-weight:900;line-height:1;letter-spacing:-1.2px}
+.dotd h2 span{color:var(--brand)}
+.dotd .lead{font-size:14px;opacity:.75;margin-top:8px}
+.bigtimer{display:flex;gap:8px;margin-top:16px}
+.bigtimer div{background:linear-gradient(180deg,#2a2a2e,#1b1b1e);border:1px solid #333;border-radius:14px;min-width:70px;padding:10px 6px;text-align:center;font-size:34px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.bigtimer small{display:block;font-size:10px;font-weight:700;color:var(--brand);margin-top:5px;letter-spacing:1px}
+.spot{margin-top:18px;background:#1c1c1f;border:1px solid #2e2e33;border-radius:18px;padding:14px;display:flex;gap:14px;align-items:center}
+.spot img{width:130px;height:130px;border-radius:14px;object-fit:cover;flex-shrink:0}
+.spot .pct{display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:12px;padding:3px 8px;border-radius:6px}
+.spot h4{font-size:15px;margin-top:6px;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.spot .pr{font-size:26px;font-weight:900;color:var(--brand);margin-top:4px}
+.spot .pr s{font-size:13px;color:#888;font-weight:500;margin-inline-start:6px}
+.spot .sold{background:#333}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dg{background:#1c1c1f;border:1px solid #2e2e33;border-radius:14px;padding:8px;position:relative;transition:border-color .2s,transform .2s}
+.dg:hover{border-color:var(--brand);transform:translateY(-3px)}
+.dg .im{aspect-ratio:1.35/1;border-radius:10px;overflow:hidden;position:relative}
+.dg .im img{width:100%;height:100%;object-fit:cover}
+.dg .im span{position:absolute;top:6px;inset-inline-start:6px;background:var(--red);color:#fff;font-weight:900;font-size:11px;padding:2px 7px;border-radius:5px}
+.dg p{font-size:12px;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.dg b{font-size:16px;font-weight:900;color:var(--brand)}
+.dg b s{font-size:11px;color:#888;font-weight:500;margin-inline-start:4px}
+
+/* coupons */
+.coupons .row{gap:14px}
+.cp{flex:0 0 calc(25% - 11px);min-width:240px;text-align:center}
+.cp .im{background:linear-gradient(180deg,#ffd6dc,#fff);border-radius:18px;height:150px;position:relative}
+.cp .im img{width:100%;height:100%;object-fit:cover;border-radius:18px;mix-blend-mode:multiply}
+.cp .im em{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);font-style:normal;background:#111;color:#fff;font-size:12px;font-weight:700;padding:5px 11px;border-radius:7px;white-space:nowrap;cursor:copy}
+.cp .im em b{color:var(--brand)}
+.cp h5{font-size:15px;font-weight:900;margin-top:22px;color:#111}
+.cp small{font-size:12px;color:#3a2a1e}
+
+/* wide promo */
+.wide{border-radius:var(--r);overflow:hidden;position:relative;height:190px;display:flex;align-items:center;padding:0 44px;color:#fff;background:#0b0b0d}
+.wide img{position:absolute;inset-inline-end:0;top:0;width:62%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+[dir=rtl] .wide img{-webkit-mask-image:linear-gradient(-90deg,transparent,#000 40%);mask-image:linear-gradient(-90deg,transparent,#000 40%)}
+.wide > div{position:relative;z-index:1}
+.wide small{color:var(--brand);font-weight:900;letter-spacing:1.5px;font-size:12px}
+.wide h3{font-size:40px;font-weight:900;line-height:1;letter-spacing:-1.2px;margin-top:6px}
+.wide p{opacity:.8;margin-top:6px}
+
+/* fashion grid */
+.fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.fg{background:var(--surface);border-radius:14px;overflow:hidden;text-align:center;padding-bottom:10px;transition:transform .2s,box-shadow .2s}
+.fg:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.fg .im{aspect-ratio:1/1;overflow:hidden}
+.fg .im img{width:100%;height:100%;object-fit:cover}
+.fg b{display:block;font-size:17px;font-weight:900;color:#db2777;margin-top:8px}
+.fg span{font-size:12.5px;font-weight:600}
+
+/* brands / trust / footer */
+.brands{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.brand{height:74px;border-radius:14px;border:1px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:19px;letter-spacing:-.5px;background:var(--surface);transition:transform .2s,box-shadow .2s}
+.brand:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.tr{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:14px}
+.tr i{width:42px;height:42px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;flex-shrink:0}
+.tr b{font-size:14px;display:block}.tr span{font-size:12.5px;color:var(--muted)}
+.app{margin-top:26px;border-radius:var(--r);background:var(--brand);padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden;color:#111}
+.app h3{font-size:26px;font-weight:900;letter-spacing:-.6px}
+.app p{font-size:14px;font-weight:600}
+.app > *{position:relative}
+.news{display:flex;background:#fff;border-radius:12px;overflow:hidden;min-width:min(400px,100%)}
+.news input{flex:1;min-width:0;border:0;outline:0;padding:0 14px;font:inherit;font-size:14px;color:#111}
+.news button{background:#111;color:#fff;padding:14px 20px;font-weight:800;font-size:13.5px}
+footer{margin-top:34px;background:var(--soft);border-top:1px solid var(--line)}
+.f-top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:26px;padding-top:36px;padding-bottom:26px}
+.f-top .logo{color:var(--text)}
+.f-top .logo .mark{background:var(--brand);color:#111}
+.f-top p{font-size:13.5px;color:var(--muted);margin-top:12px;max-width:300px;line-height:1.55}
+.apps{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.appbtn{display:flex;align-items:center;gap:8px;background:#111;color:#fff;border-radius:11px;padding:8px 13px;font-size:11px;line-height:1.2}
+.appbtn b{font-size:14px;display:block}
+.f-top h5{font-size:14px;font-weight:900;margin-bottom:10px}
+.f-top nav a{display:block;font-size:13.5px;color:var(--muted);padding:5px 0}
+.f-top nav a:hover{color:var(--brand)}
+.f-bot{border-top:1px solid var(--line);padding-top:14px;padding-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
+.pay{display:flex;gap:6px;flex-wrap:wrap}
+.pay span{border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:4px 9px;font-weight:900;font-size:11.5px;color:var(--text)}
+
+/* drawer + floating */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:.25s;z-index:90}
+.scrim.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(420px,100%);background:var(--surface);z-index:91;transform:translateX(100%);transition:transform .35s var(--ease);display:flex;flex-direction:column}
+[dir=rtl] .drawer{transform:translateX(-100%)}
+.drawer.open{transform:none!important}
+.d-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--brand);color:#111}
+.d-head h3{font-size:20px;font-weight:900}
+.d-body{flex:1;overflow:auto;padding:14px 20px}
+.ship{background:var(--brand-soft);border-radius:12px;padding:12px;font-size:13px;margin-bottom:8px}
+.ship .sold{background:var(--surface)}.ship .sold i{background:var(--green)}
+.c-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.c-item img{width:68px;height:68px;border-radius:10px;object-fit:cover}
+.c-item div{flex:1;font-size:13px}
+.c-item b{display:block;margin-top:4px;font-size:14px}
+.c-item .qty{position:static;box-shadow:none;border:1px solid var(--line);margin-top:6px;display:inline-flex;height:30px}
+.c-item .qty button{width:30px;height:30px;font-size:17px}
+.empty{text-align:center;color:var(--muted);padding:70px 0;font-size:14px}
+.empty div{font-size:58px;margin-bottom:8px}
+.d-foot{border-top:1px solid var(--line);padding:16px 20px calc(16px + env(safe-area-inset-bottom))}
+.d-foot .tot{display:flex;justify-content:space-between;font-size:15px;margin-bottom:12px}
+.d-foot .tot b{font-size:19px;font-weight:900}
+.checkout{width:100%;height:52px;border-radius:12px;background:#111;color:#fff;font-weight:900;font-size:16px}
+.checkout:hover{background:var(--brand)}
+.toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,120px);opacity:0;pointer-events:none;background:#111;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:700;transition:transform .35s var(--ease),opacity .25s;z-index:99;white-space:nowrap;box-shadow:var(--shadow)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.chat{position:fixed;bottom:24px;inset-inline-end:24px;width:56px;height:56px;border-radius:50%;background:#111;color:var(--brand);display:grid;place-items:center;box-shadow:var(--shadow);z-index:55}
+.chat .ic{width:26px;height:26px}
+.totop{position:fixed;bottom:92px;inset-inline-end:30px;width:42px;height:42px;border-radius:50%;background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:.25s;z-index:55}
+.totop.show{opacity:1;visibility:visible}
+.bnav{display:none}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:1180px){
+  .deliver,.member,.ib .lbl{display:none}
+  .hero{grid-template-columns:1.4fr 1fr 1fr;height:auto}
+  .hero > *{height:340px}
+  .hcol{grid-column:1 / -1;height:auto!important;grid-template-rows:none;grid-template-columns:1fr 1.5fr}
+  .hcol > *{height:190px}
+  .triple{grid-template-columns:1fr 1fr}
+  .triple > :last-child{grid-column:1 / -1}
+  .triple > :last-child .focus{grid-template-columns:1fr 1fr}
+  .dotd{grid-template-columns:minmax(0,1fr)}
+  .fgrid{grid-template-columns:repeat(3,1fr)}
+  .brands{grid-template-columns:repeat(4,1fr)}
+  .trust{grid-template-columns:1fr 1fr}
+  .f-top{grid-template-columns:repeat(4,1fr)}
+  .f-top > :first-child{grid-column:1 / -1}
+  .mega .wrap{grid-template-columns:220px 1fr}
+  .m-promo{display:none}
+}
+@media (max-width:760px){
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+  .wrap{padding:0 12px}
+  section{margin-top:20px;scroll-margin-top:120px}
+  .ticker{height:28px;font-size:11.5px}
+  header{top:-56px}
+  .top .wrap{flex-wrap:wrap;height:auto;gap:6px;padding-top:6px;padding-bottom:10px}
+  .burger{display:grid;place-items:center;width:38px;height:42px;margin-inline-start:-6px}
+  .logo{font-size:24px;height:42px}
+  .logo .mark{width:32px;height:32px;font-size:20px}
+  .tools{margin-inline-start:auto}
+  .ib{min-width:38px;padding:0 6px}
+  .ib.hide-m{display:none}
+  .badge{inset-inline-start:20px}
+  .search-wrap{order:5;flex-basis:100%}
+  .search input{font-size:16px}
+  .search .go{padding:0 12px;font-size:13px}
+  .search .tool.cam{display:none}
+  .suggest{max-height:60vh;overflow:auto}
+  .nav .wrap{height:44px;padding:0 4px}
+  .allcat span,.navarrow,.mega{display:none}
+  .allcat{padding:0 9px}
+  .cats{font-size:13.5px}.cats a{padding:12px 9px}
+
+  .hero{grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .hero > *{height:auto}
+  .slider{grid-column:1 / -1;height:300px}
+  .slide{padding:16px 16px 0}
+  .slide .sticker{font-size:36px}
+  .slide .sub{font-size:17px;margin-top:10px}
+  .slide .pics{width:50%;height:46%;bottom:40px}
+  .slide .sub{max-width:50%}
+  .dots{bottom:42px;inset-inline-start:16px}
+  .burst{transform:scale(.75)}
+  .coupon-tile{height:250px;padding:12px}
+  .coupon-tile h3{font-size:21px}
+  .coupon-tile p{font-size:11.5px}
+  .tag{font-size:9.5px;padding:3px 7px}
+  .code{font-size:10.5px;padding:5px 7px;gap:4px}
+  .cimg{height:44%}
+  .hcol{grid-column:1 / -1;grid-template-columns:1fr;gap:10px}
+  .hcol > :first-child{height:auto;min-height:96px}
+  .hcol > :last-child{height:200px}
+  .bank .card3d{width:74px;height:48px}
+  .lowest{padding:18px}
+  .lowest h3{font-size:25px}
+  .lowest p{font-size:12.5px}
+  .btn{height:38px;font-size:13px;padding:0 14px}
+
+  .strip{padding:10px 0;margin-top:10px}
+  .strip-row{gap:9px;padding:2px 10px;scroll-snap-type:x proximity}
+  .cat{width:72px;font-size:10.5px;scroll-snap-align:start}
+  .cat .th{width:72px;height:72px;border-radius:12px}
+  .cat .off{font-size:8px}
+  .cat.sale .th b{font-size:12px}
+  .arrow{display:none}
+
+  .ribbon{font-size:14px;padding:4px 9px;border-width:2px;box-shadow:0 0 0 2px var(--red),3px 3px 0 2px rgba(0,0,0,.18)}
+  .ribbon.dark{box-shadow:0 0 0 2px #111,3px 3px 0 2px rgba(0,0,0,.18)}
+  .ribbon small{display:none}
+  .shop-btn{padding:8px 12px;font-size:12.5px}
+  .triple{grid-template-columns:1fr}
+  .triple > :last-child{grid-column:auto}
+  .triple > :last-child .focus{grid-template-columns:1fr}
+  .rs .im{height:100px}
+  .fc{height:140px}
+  .row{margin:0 -12px;padding:4px 12px 8px;gap:10px;scroll-snap-type:x mandatory;scroll-padding:0 12px}
+  .row > *{scroll-snap-align:start}
+  .band{padding:12px;border-radius:14px}
+  .band .row{margin:0 -12px}
+  .p-card{flex:0 0 calc(46% - 5px);min-width:148px;padding:7px}
+  .p-name{font-size:12px;height:32px}
+  .price{font-size:11px}.price b{font-size:15px}
+  .xp,.fast{font-size:9.5px}
+  .dotd{padding:16px;border-radius:18px;gap:14px}
+  .dotd h2{font-size:28px}
+  .bigtimer div{min-width:56px;font-size:26px;padding:8px 4px}
+  .spot{padding:10px;gap:10px}
+  .spot img{width:96px;height:96px}
+  .spot .pr{font-size:21px}
+  .dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cp{flex:0 0 72%;min-width:0}
+  .cp .im{height:120px}
+  .wide{height:auto;min-height:170px;padding:22px 18px}
+  .wide img{width:75%;opacity:.7}
+  .wide h3{font-size:26px}
+  .wide p{font-size:13px}
+  .fgrid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .fg b{font-size:14px}.fg span{font-size:11px}
+  .brands{grid-template-columns:repeat(3,1fr);gap:8px}
+  .brand{height:58px;font-size:16px}
+  .trust{grid-template-columns:1fr 1fr;gap:8px}
+  .tr{flex-direction:column;align-items:flex-start;gap:8px}
+  .app{padding:18px}.app h3{font-size:20px}
+  .news{width:100%}.news input{font-size:16px}
+  .f-top{grid-template-columns:1fr 1fr}
+  .chat{bottom:calc(82px + env(safe-area-inset-bottom));inset-inline-end:12px;width:48px;height:48px}
+  .totop{display:none}
+  .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--line);z-index:70;justify-content:space-around;align-items:center;box-shadow:0 -6px 20px -10px rgba(0,0,0,.2)}
+  .bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--muted);min-width:58px;position:relative}
+  .bnav a.on{color:var(--text)}
+  .bnav a.on .ic{color:var(--brand)}
+  .bnav .fab{margin-top:-30px;color:var(--text)}
+  .bnav .fab span{width:56px;height:56px;border-radius:50%;background:var(--brand);color:#111;display:grid;place-items:center;font-size:24px;font-weight:900;border:4px solid var(--surface);box-shadow:var(--shadow-brand)}
+  .bnav .badge{top:-5px;inset-inline-start:auto;inset-inline-end:12px;border-color:var(--surface)}
+}
+@media (hover:none){.p-card:hover,.tile:hover,.fg:hover,.brand:hover,.dg:hover{transform:none;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker marquee" aria-label="Offers"><div id="tick"></div></div>
+
+<!-- ================= HEADER ================= -->
+<header id="hdr">
+  <div class="top">
+    <div class="wrap">
+      <button class="burger" id="burger" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <a href="#" class="logo" aria-label="souqly home"><span class="mark">s</span>souqly</a>
+      <button class="deliver" id="locBtn">
+        <svg class="ic" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span style="text-align:start"><small data-t="deliverTo">Deliver to</small><b id="locTxt">Dubai</b> ⌄</span>
+      </button>
+      <div class="search-wrap" id="searchWrap">
+        <label class="search" id="searchBox">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" autocomplete="off" aria-label="Search" />
+          <button type="button" class="tool" id="micBtn" title="Search by voice"><svg class="ic" viewBox="0 0 24 24" style="width:19px;height:19px"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <button type="button" class="tool cam" id="camBtn" title="Search by image"><svg class="ic" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+          <input type="file" id="camFile" accept="image/*" hidden />
+          <button type="button" class="go" data-t="search">Search</button>
+        </label>
+        <div class="suggest" id="suggest"></div>
+      </div>
+      <div class="tools">
+        <button class="ib" id="themeBtn" title="Dark mode">
+          <svg class="ic theme-ic-light" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="ic theme-ic-dark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="ib hide-m" id="langBtn" style="font-family:Cairo,sans-serif"><span id="langTxt">العربية</span></button>
+        <button class="ib hide-m"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg><span class="lbl" data-t="login">Log in</span></button>
+        <button class="ib hide-m"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="lbl" data-t="orders">Orders</span></button>
+        <button class="ib hide-m"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="lbl" data-t="wishlist">Wishlist</span><span class="badge" id="wishCount" hidden>0</span></button>
+        <button class="ib" id="cartBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.8L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="lbl" data-t="cart">Cart</span><span class="badge" id="cartCount" hidden>0</span></button>
+      </div>
+    </div>
+  </div>
+  <nav class="nav" id="nav">
+    <div class="wrap">
+      <button class="allcat" id="allCat"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span data-t="allCats">All</span></button>
+      <button class="navarrow" data-nav="-1" aria-label="Scroll left">‹</button>
+      <div class="cats no-sb" id="cats"></div>
+      <button class="navarrow" data-nav="1" aria-label="Scroll right">›</button>
+      <a href="#" class="member">Free Delivery with <b>souqly+</b> ›</a>
+    </div>
+    <div class="mega" id="mega"><div class="wrap"><div class="m-list no-sb" id="mList"></div><div class="m-cols" id="mCols"></div><a href="#" class="m-promo" id="mPromo"></a></div></div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= HERO GRID ================= -->
+  <div class="hero">
+    <div class="slider" id="slider">
+      <div class="slides" id="slides"></div>
+      <button class="pause" id="pauseBtn" aria-label="Pause">❚❚</button>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <a href="#" class="tile coupon-tile" style="background:linear-gradient(170deg,#ffd27a,#ff9a3d)">
+      <img class="cimg" data-img="headphones" alt="" />
+      <span class="tag" style="background:#e5175a;color:#fff">Welcome to souqly</span>
+      <h3>15% Cashback</h3>
+      <p>No Minimum Order</p>
+      <span class="code" data-code="FIRST15">Code : <b>FIRST15</b> ⧉</span>
+      <span class="tc">*T&amp;Cs apply</span>
+    </a>
+
+    <a href="#" class="tile coupon-tile" style="background:linear-gradient(170deg,#ffe14d,#ffb800)">
+      <img class="cimg" data-img="watch" alt="" />
+      <span class="tag" style="background:#111;color:#ffe14d">souqly <i>one</i> day</span>
+      <h3>Save Today</h3>
+      <p>10% CASHBACK</p>
+      <span class="code dark" data-code="ONE">Use Code: <b>ONE</b> ⧉</span>
+      <span class="burst" style="width:74px;height:74px;top:12px;inset-inline-end:10px;font-size:12px"><span>MEGA<br>SALE</span></span>
+      <span class="tc">*T&amp;Cs apply</span>
+    </a>
+
+    <div class="hcol">
+      <a href="#" class="tile bank">
+        <div>
+          <small style="font-weight:800;opacity:.85;font-size:11.5px;letter-spacing:.5px">🏦 PARTNER BANK</small>
+          <div style="font-size:22px;font-weight:900;line-height:1.05;margin-top:3px">Extra 15% off*</div>
+          <span class="code" data-code="BANK50" style="margin-top:7px;padding:4px 9px">Code: <b>BANK50</b> ⧉</span>
+        </div>
+        <span class="card3d bob"></span>
+      </a>
+      <a href="#" class="tile lowest">
+        <img class="limg" data-img="speaker" alt="" />
+        <span class="sticker" style="font-size:16px;-webkit-text-stroke:1px var(--red-deep);align-self:flex-start;margin-bottom:12px"><span class="blk" style="margin:0">ORANGE FRIDAY</span></span>
+        <h3>Lowest Prices<br><span>of the Year</span></h3>
+        <p>Your wishlist just got cheaper</p>
+        <span class="btn">Shop now →</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ================= CATEGORY STRIP ================= -->
+  <div class="strip" id="catStrip">
+    <button class="arrow l" data-scroll="catRow" data-dir="-1" aria-label="Scroll left">‹</button>
+    <div class="strip-row no-sb" id="catRow"></div>
+    <button class="arrow r" data-scroll="catRow" data-dir="1" aria-label="Scroll right">›</button>
+  </div>
+
+  <!-- ================= TRIPLE ================= -->
+  <section class="triple reveal">
+    <div class="panel">
+      <span class="ribbon">More reasons to shop</span>
+      <div class="reasons" id="reasons"></div>
+    </div>
+    <div class="megadeals rays" style="--rx:85%;--ry:-10%">
+      <div class="md-head"><span class="ribbon dark">Mega deals</span><a href="#" class="shop-btn">Shop deals</a></div>
+      <div class="md-grid" id="megaDeals"></div>
+    </div>
+    <div class="panel">
+      <span class="ribbon">In focus</span>
+      <div class="focus">
+        <a href="#" class="fc"><img loading="lazy" data-img="kbeauty" alt="" /><span class="price-pop">from AED 19</span><b>K-Beauty<br>Glow Edit</b><small>Serums, masks &amp; essentials</small></a>
+        <a href="#" class="fc"><img loading="lazy" data-img="pad" alt="" /><span class="price-pop">-35%</span><b>Enter a gaming<br><span style="color:#7cff3a">universe</span></b><small>Consoles, rigs &amp; accessories</small></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLEARANCE ================= -->
+  <section class="reveal" id="flash">
+    <div class="sh">
+      <span class="ribbon"><span style="color:#ffe14d">Orange Friday</span> clearance deals</span>
+      <a href="#" class="shop-btn">Shop deals</a>
+    </div>
+    <div class="rel">
+      <button class="arrow l" data-scroll="cRow" data-dir="-1" aria-label="Scroll left">‹</button>
+      <div class="row no-sb" id="cRow"></div>
+      <button class="arrow r" data-scroll="cRow" data-dir="1" aria-label="Scroll right">›</button>
+    </div>
+  </section>
+
+  <!-- ================= DEALS OF THE DAY ================= -->
+  <section class="dotd reveal">
+    <div>
+      <span class="ribbon" style="font-size:14px">⚡ Deals of the day</span>
+      <h2 style="margin-top:16px">Today only.<br><span>Gone at midnight.</span></h2>
+      <p class="lead">Fresh price drops every 24 hours. Once they're gone, they're gone.</p>
+      <div class="bigtimer" id="bigTimer"></div>
+      <div class="spot" id="spot"></div>
+    </div>
+    <div class="dgrid" id="dGrid"></div>
+  </section>
+
+  <!-- ================= MAXIMIZE SAVINGS ================= -->
+  <section class="band orange rays coupons reveal" style="--rx:10%;--ry:0%">
+    <div class="sh" style="position:relative"><span class="ribbon">Maximize your savings</span></div>
+    <div class="rel">
+      <button class="arrow l" data-scroll="cpRow" data-dir="-1" aria-label="Scroll left">‹</button>
+      <div class="row no-sb" id="cpRow" style="padding-bottom:6px"></div>
+      <button class="arrow r" data-scroll="cpRow" data-dir="1" aria-label="Scroll right">›</button>
+    </div>
+  </section>
+
+  <!-- ================= RECOMMENDED ================= -->
+  <section class="reveal">
+    <div class="sh"><span class="ribbon dark">Recommended for you</span><a href="#" class="shop-btn">View all</a></div>
+    <div class="rel">
+      <button class="arrow l" data-scroll="rRow" data-dir="-1" aria-label="Scroll left">‹</button>
+      <div class="row no-sb" id="rRow"></div>
+      <button class="arrow r" data-scroll="rRow" data-dir="1" aria-label="Scroll right">›</button>
+    </div>
+  </section>
+
+  <!-- ================= WIDE PROMO ================= -->
+  <section class="reveal">
+    <a href="#" class="wide">
+      <img loading="lazy" data-img="car" alt="" />
+      <div>
+        <small>SOUQLY MOTORS</small>
+        <h3>Drive home a deal</h3>
+        <p>Cars, e-bikes &amp; accessories — 0% installments up to 24 months.</p>
+        <span class="btn" style="margin-top:14px">Explore now →</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- ================= FASHION ================= -->
+  <section class="band pink reveal">
+    <div class="sh"><span class="ribbon" style="background:#db2777;box-shadow:0 0 0 2.5px #db2777,4px 4px 0 2.5px rgba(0,0,0,.18)">50–80% off <small>Women's fashion</small></span><a href="#" class="shop-btn">Shop deals</a></div>
+    <div class="fgrid" id="fGrid"></div>
+  </section>
+
+  <!-- ================= ELECTRONICS ================= -->
+  <section class="reveal">
+    <div class="sh"><span class="ribbon">Top deals in electronics</span><a href="#" class="shop-btn">Shop deals</a></div>
+    <div class="rel">
+      <button class="arrow l" data-scroll="eRow" data-dir="-1" aria-label="Scroll left">‹</button>
+      <div class="row no-sb" id="eRow"></div>
+      <button class="arrow r" data-scroll="eRow" data-dir="1" aria-label="Scroll right">›</button>
+    </div>
+  </section>
+
+  <!-- ================= BRANDS ================= -->
+  <section class="reveal">
+    <div class="sh"><span class="ribbon dark">Shop by brand</span><a href="#" class="shop-btn">All brands</a></div>
+    <div class="brands" id="brands"></div>
+  </section>
+
+  <div class="app reveal rays" style="--rx:95%;--ry:50%">
+    <div><h3>Get AED 25 off your first app order 📱</h3><p>Plus early access to Orange Friday drops.</p></div>
+    <form class="news" id="newsForm"><input type="email" placeholder="Your email address" aria-label="Email" required><button>Subscribe</button></form>
+  </div>
+
+  <div class="trust reveal">
+    <div class="tr"><i><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></i><div><b>Express delivery</b><span>Same &amp; next day across the UAE</span></div></div>
+    <div class="tr"><i><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></i><div><b>Flexible payment</b><span>Cards, wallet &amp; installments</span></div></div>
+    <div class="tr"><i><svg class="ic" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg></i><div><b>Easy returns</b><span>15-day hassle-free returns</span></div></div>
+    <div class="tr"><i><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></i><div><b>Secure shopping</b><span>Buyer protection on every order</span></div></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap f-top">
+    <div>
+      <a href="#" class="logo"><span class="mark">s</span>souqly</a>
+      <p>The UAE's multi-vendor marketplace. Millions of products, thousands of trusted sellers, delivered fast.</p>
+      <div class="apps">
+        <a href="#" class="appbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.5-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-4.1zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span>Download on the<b>App Store</b></span></a>
+        <a href="#" class="appbtn"><svg width="18" height="20" viewBox="0 0 24 24"><path fill="#34d399" d="M3 2l11 10L3 22z"/><path fill="#60a5fa" d="M3 2l14 8-3 2z"/><path fill="#f87171" d="M3 22l14-8-3-2z"/><path fill="#fbbf24" d="M17 10l4 2-4 2-3-2z"/></svg><span>Get it on<b>Google Play</b></span></a>
+      </div>
+    </div>
+    <div><h5>Electronics</h5><nav><a href="#">Mobiles</a><a href="#">Laptops</a><a href="#">Televisions</a><a href="#">Gaming</a></nav></div>
+    <div><h5>Fashion</h5><nav><a href="#">Women</a><a href="#">Men</a><a href="#">Kids</a><a href="#">Watches</a></nav></div>
+    <div><h5>Help</h5><nav><a href="#">Help Center</a><a href="#">Track Order</a><a href="#">Returns</a><a href="#">Contact Us</a></nav></div>
+    <div><h5>souqly</h5><nav><a href="#">About</a><a href="#">Careers</a><a href="#">Sell with us</a><a href="#">Privacy</a></nav></div>
+  </div>
+  <div class="wrap f-bot">
+    <span>© 2026 souqly. All rights reserved.</span>
+    <div class="pay"><span>VISA</span><span>Mastercard</span><span>Installments</span><span>Cash on Delivery</span></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <div class="d-head"><h3>Your Cart 🛒</h3><button id="closeCart" aria-label="Close" style="font-size:28px;line-height:1">×</button></div>
+  <div class="d-body" id="cartBody"></div>
+  <div class="d-foot"><div class="tot"><span>Subtotal</span><b id="subtotal">AED 0</b></div><button class="checkout">Checkout</button></div>
+</aside>
+
+<nav class="bnav">
+  <a href="#" class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>Home</a>
+  <a href="#catStrip"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Categories</a>
+  <a href="#flash" class="fab"><span>%</span>Deals</a>
+  <a href="#" id="bnCart"><svg class="ic" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.8L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span class="badge" id="bnCount" hidden>0</span>Cart</a>
+  <a href="#"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>Account</a>
+</nav>
+<button class="chat" id="chatBtn" aria-label="Chat with us"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3.3 6.5L4 20l1.2-3.6A8 8 0 0 1 4 12z"/></svg></button>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- IMAGES ---------- */
+const IMG = {
+  headphones:"1505740420928-5e560c06d30e", watch:"1523275335684-37898b6baf30", phone:"1511707171634-5f897ff02aa9",
+  laptop:"1496181133206-80ce9b88a853", camera:"1526170375885-4d8ecf77b99f", perfume:"1585386959984-a4155224a1ad",
+  speaker:"1608043152269-423dbba4e7e1", tv:"1593359677879-a4bb92f829d1", console:"1606813907291-d86efa9b94db",
+  tablet:"1544244015-0df4b3ffc6b0", mouse:"1527864550417-7fd91fc51a46", mic:"1590602847861-f357a9332bbc",
+  coffee:"1517668808822-9ebb02f2a0e6", hairdryer:"1522338140262-f46f5913618a", iphone:"1592750475338-74b7b21085ab",
+  sneakers:"1595950653106-6c9ebd614d3a", skincare:"1556228578-8c89e6adf883", bag:"1584917865442-de89df76afd3",
+  beauty:"1596462502278-27bfdc403348", phone2:"1609091839311-d5365f9ff1c5", fashion:"1483985988355-763728e1935b",
+  grocery:"1542838132-92c53300491e", toys:"1596461404969-9ae70f2830c1", lego:"1587654780291-39c9404d746b",
+  backpack:"1553062407-98eeb64c6a62", serum:"1620916566398-39f1143ab7be", kbeauty:"1571781926291-c477ebfd024b",
+  pad:"1592840496694-26d035b52b48", living:"1586023492125-27b2c045efd7", sofa:"1555041469-a586c61ea9bc",
+  gift:"1549465220-1a8b9238cd48", car:"1492144534655-ae79c964c9d7", vitamins:"1584308666744-24d5c474f2ae",
+  dumbbell:"1638536532686-d610adfc8e5c", sneaker2:"1600185365483-26d7a4cc7519", tshirt:"1521572163474-6864f9cf17ab",
+  sunglasses:"1572635196237-14b3f281503f", plant:"1485955900006-10f4d324d411", chair:"1567538096630-e0c55bd6374c",
+  dog:"1543466835-00a7907e9de1", luggage:"1565026057447-bc90a3dceb87", kitchen:"1556909114-f6e7ad7d3136"
+};
+const U = (k, w=420) => `https://images.unsplash.com/photo-${IMG[k]}?w=${w}&q=70&auto=format&fit=crop`;
+document.querySelectorAll("img[data-img]").forEach(i => i.src = U(i.dataset.img, 700));
+
+/* ---------- DATA ---------- */
+const P = {}; let pid = 0;
+const mk = (img,name,price,was,rating,count,o={}) => { const p={id:++pid,img,name,price,was,rating,count,...o}; P[p.id]=p; return p; };
+const clearance = [
+  mk("bag","Structured Leather Top-Handle Bag, Cherry Red",189,629,4.5,"38",{best:1,fast:1}),
+  mk("perfume","Eau de Parfum for Women, Floral Oriental 100ml",119,399,4.7,"642",{best:1}),
+  mk("headphones","Wireless Noise Cancelling Over-Ear Headphones",249,799,4.5,"3.0K",{fast:1}),
+  mk("beauty","Makeup Brush & Lipstick Gift Set, 12 pcs",59,199,4.6,"121"),
+  mk("sneaker2","Men's Air Cushion Running Sneakers, White/Orange",229,549,4.6,"88",{fast:1}),
+  mk("sunglasses","Polarised Classic Sunglasses, Black",79,260,4.4,"47"),
+  mk("backpack","Water-Resistant School Backpack, Navy",69,180,4.7,"95",{fast:1}),
+  mk("serum","Hydrating Daily Face Serum with Hyaluronic Acid 50ml",42,150,4.8,"2.1K"),
+];
+const recommended = [
+  mk("iphone","Smartphone Pro Max 512GB, Titanium Black, Dual SIM 5G",4899,5399,4.9,"1.2K",{best:1}),
+  mk("watch","Smart Watch Series 9 GPS 45mm Aluminium Case",1299,1599,4.8,"860",{fast:1}),
+  mk("console","Gaming Console Slim Disc Edition 1TB with Controller",1849,2199,4.9,"2.1K",{best:1}),
+  mk("hairdryer","Supersonic Hair Dryer with 5 Attachments, Silver",1499,1899,4.6,"410"),
+  mk("coffee","Premium Arabica Coffee Beans, Medium Roast 1kg",79,119,4.7,"3.4K",{fast:1}),
+  mk("chair","Velvet Accent Chair with Gold Legs, Ivory",599,899,4.6,"210"),
+  mk("lego","Classic Building Bricks Creative Box, 1000 pcs",129,199,4.9,"1.1K",{fast:1}),
+  mk("dumbbell","Hex Rubber Dumbbell Pair, 2 × 5kg",149,229,4.8,"640"),
+];
+const electronics = [
+  mk("tv","65\" 4K OLED Smart TV with Dolby Vision (2026)",5499,6999,4.8,"320",{best:1}),
+  mk("laptop","Ultrabook 14\" Core i7, 16GB RAM, 1TB SSD",3299,4299,4.7,"540",{fast:1}),
+  mk("phone2","Android Smartphone 256GB, 120Hz AMOLED",899,1499,4.4,"760",{fast:1}),
+  mk("camera","Instant Camera with Built-in Flash, White",349,449,4.6,"190"),
+  mk("speaker","Portable Bluetooth Speaker, Waterproof IP67",179,299,4.5,"980",{fast:1}),
+  mk("mic","USB Condenser Microphone with Boom Arm",249,399,4.5,"280"),
+  mk("tablet","10.9\" Tablet Wi-Fi 128GB, Space Grey",1699,2099,4.8,"730",{fast:1}),
+  mk("mouse","Wireless Ergonomic Mouse, Silent Click",69,129,4.4,"4.6K"),
+];
+const dotd = [
+  mk("headphones","Studio Pro Wireless Headphones, Midnight Black",299,999,4.7,"5.2K",{sold:78}),
+  mk("watch","Minimal Smart Band with SpO2",99,299,4.3,"870"),
+  mk("perfume","Oud Intense Eau de Parfum 100ml",149,450,4.8,"1.3K"),
+  mk("sneakers","Women's Pastel Low-Top Sneakers",119,349,4.5,"640"),
+  mk("camera","Instant Camera Bundle with Film",249,449,4.6,"310"),
+  mk("plant","Ceramic Succulent Planter Set of 3",29,89,4.7,"520"),
+  mk("toys","Wooden Train Set, 60 pcs",89,229,4.9,"410"),
+];
+const megaDeals = [
+  ["Mobile deals","#e8111f","iphone","Smartphone Pro Max 512GB",4899,5399],
+  ["Beauty deals","#db2777","serum","Hydrating Face Serum 50ml",42,150],
+  ["Laptop deals","#2563eb","laptop","Ultrabook 14\" Core i7",3299,4299],
+  ["Home deals","#16a34a","sofa","3-Seater Velvet Sofa, Green",1899,2999],
+].map(([lbl,c,img,name,price,was]) => ({lbl,c,p:mk(img,name,price,was,4.6,"")}));
+const CATS = [
+  ["Electronics","headphones","Up to 60% off"],["Mobiles","iphone","Up to 50% off"],["Fashion","fashion","Min. 50% off"],
+  ["Beauty","beauty","Extra 10% off"],["Home","living","Up to 60% off"],["Grocery","grocery","From AED 1"],
+  ["Laptops","laptop","AED 150 off"],["Toys & Games","toys","AED 150 back"],["Sports","dumbbell","Up to 70% off"],
+  ["Health","vitamins","AED 250 back"],["Travel","luggage","Up to 40% off"],["Automotive","car","0% EMI"],
+  ["Gifts","gift","From AED 25"],["Pets","dog","Up to 30% off"]
+];
+const MEGA = {
+  "Electronics":[["Mobiles","Smartphones","Tablets","Wearables","Power banks"],["Computers","Laptops","Monitors","Keyboards","Storage"],["Audio & Video","Headphones","Speakers","TVs","Cameras"],"Laptops from AED 1,299"],
+  "Home & Kitchen":[["Furniture","Sofas","Chairs","Tables","Storage"],["Kitchen","Cookware","Appliances","Dinnerware","Coffee"],["Decor","Lighting","Plants","Rugs","Wall art"],"New season home edit"],
+  "Women's Fashion":[["Clothing","Dresses","Abayas","Tops","Activewear"],["Shoes","Sneakers","Heels","Sandals","Flats"],["Accessories","Bags","Watches","Sunglasses","Jewellery"],"50–80% off fashion"],
+  "Beauty & Fragrance":[["Fragrance","Women","Men","Oud & Arabic","Gift sets"],["Skincare","Serums","Moisturisers","Sunscreen","K-beauty"],["Make-up","Face","Eyes","Lips","Brushes"],"Skin, scent and shade"],
+};
+const MEGA_IMG = {"Electronics":"headphones","Home & Kitchen":"living","Women's Fashion":"fashion","Beauty & Fragrance":"beauty","Men's Fashion":"tshirt","Grocery":"grocery","Mobiles":"iphone","Toys":"toys","Sports & Outdoors":"dumbbell","Health":"vitamins","Automotive":"car"};
+const generic = n => [["Popular",`New in ${n}`,"Best sellers","Top rated","Under AED 50"],["Shop by price","Under AED 20","AED 20–100","AED 100–500","Premium"],["Offers","Clearance","Bundles","Coupons","Flash deals"],`Explore ${n}`];
+const SLIDES = [
+  {bg:"radial-gradient(130% 120% at 70% 60%,#ff8a2b,#ff4d00 70%)",rx:"72%",ry:"60%",st:`ORANGE<br><span class="blk">FRIDAY</span>`,sub:`Up to <em>80% OFF</em><br>Last chance to shop!`,imgs:["fashion","bag","sneaker2"],burst:["UP TO","80%","OFF"],drops:"FINAL PRICE DROPS"},
+  {bg:"radial-gradient(130% 120% at 70% 60%,#7c3aed,#2e1065 75%)",rx:"72%",ry:"60%",st:`MEGA<br><span class="blk" style="background:#ffe14d;color:#2e1065">PHONE FEST</span>`,sub:`Extra <em>AED 200</em> off<br>+ 0% installments`,imgs:["iphone","phone2","headphones"],burst:["EXTRA","200","AED"],drops:"NEW LAUNCHES • BEST PRICES"},
+  {bg:"radial-gradient(130% 120% at 70% 60%,#22c55e,#065f46 75%)",rx:"72%",ry:"60%",st:`FRESH<br><span class="blk" style="background:#111;color:#4ade80">IN 15 MINS</span>`,sub:`Groceries from <em>AED 1</em><br>delivered to your door`,imgs:["grocery","coffee","vitamins"],burst:["FROM","1","AED"],drops:"GROCERY SAVER WEEK • 1–7 DEC"},
+];
+const REASONS = [["Grocery","Top deals, wide selection","grocery"],["Bestsellers","Shop our top picks","perfume"],["New arrivals","The latest, curated for you","sneaker2"],["Local makers","Support UAE businesses","coffee"]];
+const COUPONS = [["phone2","B3GET10","Buy 3 Get 10% OFF","On mobile accessories"],["laptop","STATION15","Extra 15% Cashback","On laptops & stationery"],["iphone","SALE200","Extra AED 200 off","On mobiles"],["perfume","SCENT15","15% Cashback","On fragrances, up to AED 100"],["watch","WATCH20","Extra 20% off","On smartwatches"],["speaker","AUDIO10","10% Cashback","On audio"]];
+const FASHION = [["fashion","Min. 60% off","Winter edit"],["bag","Up to 70% off","Handbags"],["sneakers","From AED 99","Sneakers"],["sunglasses","Up to 50% off","Eyewear"],["beauty","Buy 2 get 1","Make-up"],["tshirt","From AED 29","Basics"]];
+const BRANDS = [["Lumio","#2563eb"],["NOVA","var(--text)"],["kettle&co","#dc2626"],["Aurum","#b45309"],["ZENTRA","#047857"],["pixelwave","#7c3aed"],["Oasis","#0891b2"],["Bloom","#db2777"]];
+const TICK = ["🔥 <b>ORANGE FRIDAY</b> — up to 80% off","🎟️ Extra 15% with code <b>FIRST15</b>","🚚 <b>Free delivery</b> over AED 100","⚡ Deals of the day end at <b>midnight</b>","💳 <b>0% installments</b> on 2,000+ items","🎁 <b>AED 25 off</b> your first app order"];
+
+/* ---------- I18N ---------- */
+const T = {
+  en:{deliverTo:"Deliver to",search:"Search",allCats:"All",login:"Log in",orders:"Orders",wishlist:"Wishlist",cart:"Cart",lang:"العربية",ph:"Search for",
+      nav:["🔥 Orange Friday","Electronics","Beauty & Fragrance","Home & Kitchen","Grocery","Men's Fashion","Women's Fashion","Mobiles","Toys","Sports & Outdoors","Health","Automotive"]},
+  ar:{deliverTo:"التوصيل إلى",search:"بحث",allCats:"الكل",login:"دخول",orders:"الطلبات",wishlist:"المفضلة",cart:"السلة",lang:"English",ph:"ابحث عن",
+      nav:["🔥 الجمعة البرتقالية","الإلكترونيات","الجمال والعطور","المنزل والمطبخ","البقالة","أزياء رجالية","أزياء نسائية","الهواتف","الألعاب","الرياضة","الصحة","السيارات"]}
+};
+let lang = "en";
+
+/* ---------- HELPERS ---------- */
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+const toast = m => { const el=$("toast"); el.textContent=m; el.classList.add("show"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),1900); };
+const HEART = `<svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
+
+/* ---------- RENDER ---------- */
+$("tick").innerHTML = [...TICK,...TICK].map(t=>`<span>${t}</span>`).join("");
+function renderNav(){
+  const t=T[lang];
+  $("cats").innerHTML = t.nav.map((c,i)=>`<a href="#" data-key="${T.en.nav[i]}" class="${i?'':'hot'}">${c}</a>`).join("");
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t[el.dataset.t]);
+  $("langTxt").textContent=t.lang;
+}
+renderNav();
+
+$("slides").innerHTML = SLIDES.map((s,i)=>`
+  <div class="slide rays${i?'':' on'}" style="background:${s.bg};--rx:${s.rx};--ry:${s.ry}">
+    <span class="sticker anim" style="font-size:inherit">${s.st}</span>
+    <div class="sub anim" style="color:#fff">${s.sub}</div>
+    <div class="pics anim">
+      <img class="p2 bob" src="${U(s.imgs[1],400)}" alt="" style="animation-delay:-1.5s" ${i?'loading="lazy"':''}>
+      <img class="p1 bob" src="${U(s.imgs[0],600)}" alt="" ${i?'loading="lazy"':''}>
+      <img class="p3 bob" src="${U(s.imgs[2],400)}" alt="" style="animation-delay:-3s" ${i?'loading="lazy"':''}>
+    </div>
+    <span class="burst" style="width:92px;height:92px;top:16px;inset-inline-end:16px;font-size:13px"><span>${s.burst[0]}<br><b style="font-size:26px">${s.burst[1]}</b><br>${s.burst[2]}</span></span>
+    <div class="drops marquee"><div>${Array(8).fill(`<span>${s.drops} ✦</span>`).join("")}</div></div>
+  </div>`).join("");
+document.querySelectorAll(".slide .sticker").forEach(s=>s.style.fontSize="");
+$("dots").innerHTML = SLIDES.map((_,i)=>`<i data-i="${i}" class="${i?'':'on'}"></i>`).join("");
+
+$("catRow").innerHTML = `<a href="#" class="cat sale"><div class="th"><b>Orange<br>Friday</b><span class="off">Up to 80% off</span></div>Deals</a>` +
+  CATS.map(([n,im,o])=>`<a href="#" class="cat"><div class="th"><img loading="lazy" src="${U(im,200)}" alt=""><span class="off">${o}</span></div>${n}</a>`).join("");
+$("reasons").innerHTML = REASONS.map(([b,s,im])=>`<a href="#" class="rs"><div class="im"><img loading="lazy" src="${U(im,400)}" alt=""></div><b>${b}</b><small>${s}</small></a>`).join("");
+$("megaDeals").innerHTML = megaDeals.map(({lbl,c,p})=>`<div class="md"><span class="lbl" style="background:${c}">${lbl}</span><div class="im"><img loading="lazy" src="${U(p.img,360)}" alt=""><div class="qty" data-qty="${p.id}"></div></div><p>${p.name}</p><div class="pr">AED ${fmt(p.price)}<s>${fmt(p.was)}</s></div></div>`).join("");
+
+const card = p => {
+  const pct = Math.round((1-p.price/p.was)*100);
+  return `<div class="p-card">
+    <div class="p-img"><img loading="lazy" src="${U(p.img)}" alt="${p.name}">${p.best?'<span class="best">Best Seller</span>':''}
+      <button class="heart" aria-label="Add to wishlist">${HEART}</button><div class="qty" data-qty="${p.id}"></div></div>
+    <div class="p-name">${p.name}</div>
+    <div class="rating"><span class="st">★</span><b>${p.rating}</b>(${p.count})</div>
+    <div class="price">AED<b>${fmt(p.price)}</b><s>${fmt(p.was)}</s><span class="pct">${pct}%</span></div>
+    <div class="chiprow">${p.fast?'<span class="fast">⚡ GET IN 1 HR 25 MINS</span>':'<span class="xp"><i>express</i><span>Tomorrow</span></span>'}</div></div>`;
+};
+$("cRow").innerHTML = clearance.map(card).join("");
+$("rRow").innerHTML = recommended.map(card).join("");
+$("eRow").innerHTML = electronics.map(card).join("");
+
+const [sp,...dg] = dotd;
+$("spot").innerHTML = `<img src="${U(sp.img,300)}" alt=""><div style="flex:1;min-width:0"><span class="pct">-${Math.round((1-sp.price/sp.was)*100)}%</span><h4>${sp.name}</h4><div class="pr">AED ${sp.price}<s>${sp.was}</s></div><div class="sold"><i style="width:${sp.sold}%"></i></div><div class="sold-t">🔥 ${sp.sold}% claimed — hurry!</div><div class="qty" data-qty="${sp.id}" style="position:static;display:inline-flex;margin-top:8px"></div></div>`;
+$("dGrid").innerHTML = dg.map(p=>`<div class="dg"><div class="im"><img loading="lazy" src="${U(p.img,360)}" alt=""><span>-${Math.round((1-p.price/p.was)*100)}%</span><div class="qty" data-qty="${p.id}"></div></div><p>${p.name}</p><b>AED ${p.price}<s>${p.was}</s></b></div>`).join("");
+
+$("cpRow").innerHTML = COUPONS.map(([im,c,t,s])=>`<a href="#" class="cp"><div class="im"><img loading="lazy" src="${U(im,420)}" alt=""><em data-code="${c}">Use Code: <b>${c}</b></em></div><h5>${t}</h5><small>${s}</small></a>`).join("");
+$("fGrid").innerHTML = FASHION.map(([im,b,s])=>`<a href="#" class="fg"><div class="im"><img loading="lazy" src="${U(im,360)}" alt=""></div><b>${b}</b><span>${s}</span></a>`).join("");
+$("brands").innerHTML = BRANDS.map(([n,c])=>`<a href="#" class="brand" style="color:${c}">${n}</a>`).join("");
+
+/* ---------- CART ---------- */
+const cart = {};
+const setQty=(id,q)=>{ if(q<=0) delete cart[id]; else cart[id]=q; renderQty(); renderCart(); };
+function renderQty(){
+  document.querySelectorAll("[data-qty]").forEach(el=>{ const id=+el.dataset.qty,q=cart[id]||0; el.classList.toggle("has",q>0);
+    el.innerHTML = q?`<button data-dec="${id}" aria-label="Decrease">−</button><span>${q}</span><button data-inc="${id}" aria-label="Increase">+</button>`:`<button data-inc="${id}" aria-label="Add to cart">+</button>`; });
+  const n=Object.values(cart).reduce((a,b)=>a+b,0);
+  for (const id of ["cartCount","bnCount"]){ const b=$(id); b.hidden=!n; b.textContent=n; b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
+}
+function renderCart(){
+  const ids=Object.keys(cart),FREE=100,sub=ids.reduce((s,id)=>s+P[id].price*cart[id],0),left=Math.max(0,FREE-sub);
+  $("cartBody").innerHTML = ids.length?`<div class="ship">${left?`Add <b>AED ${fmt(left)}</b> more for free delivery`:`🎉 You've unlocked <b>free delivery</b>`}<div class="sold"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div></div>`+
+    ids.map(id=>`<div class="c-item"><img src="${U(P[id].img,160)}" alt=""><div>${P[id].name}<b>AED ${fmt(P[id].price*cart[id])}</b><div class="qty has"><button data-dec="${id}">−</button><span>${cart[id]}</span><button data-inc="${id}">+</button></div></div></div>`).join("")
+    : `<div class="empty"><div>🛒</div>Your cart is empty.<br>Orange Friday deals are waiting!</div>`;
+  $("subtotal").textContent="AED "+fmt(sub);
+}
+renderQty(); renderCart();
+const openCart=o=>{ $("drawer").classList.toggle("open",o); $("scrim").classList.toggle("open",o); };
+$("cartBtn").onclick=()=>openCart(true);
+$("bnCart").onclick=e=>{ e.preventDefault(); openCart(true); };
+$("closeCart").onclick=$("scrim").onclick=()=>openCart(false);
+
+/* ---------- CLICKS ---------- */
+let wish=0;
+document.addEventListener("click",e=>{
+  const t=e.target,inc=t.closest("[data-inc]"),dec=t.closest("[data-dec]");
+  if(inc){ e.preventDefault(); const id=+inc.dataset.inc; if(!cart[id]) toast("✓ Added to cart"); setQty(id,(cart[id]||0)+1); return; }
+  if(dec){ e.preventDefault(); setQty(+dec.dataset.dec,(cart[+dec.dataset.dec]||0)-1); return; }
+  const h=t.closest(".heart");
+  if(h){ e.preventDefault(); const on=h.classList.toggle("on"); wish+=on?1:-1; $("wishCount").textContent=wish; $("wishCount").hidden=!wish; toast(on?"♥ Saved to wishlist":"Removed from wishlist"); return; }
+  const c=t.closest("[data-code]");
+  if(c){ e.preventDefault(); navigator.clipboard?.writeText(c.dataset.code); toast(`🎟️ Code ${c.dataset.code} copied`); return; }
+  if(t.closest('a[href="#"]')) e.preventDefault();
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ openCart(false); closeSuggest(); closeMega(); } });
+$("locBtn").onclick=()=>{ const c=prompt("Deliver to which city?",$("locTxt").textContent); if(c) $("locTxt").textContent=c; };
+$("chatBtn").onclick=()=>toast("💬 Live chat: an agent will join shortly");
+$("burger").onclick=()=>$("catStrip").scrollIntoView();
+$("newsForm").onsubmit=e=>{ e.preventDefault(); e.target.reset(); toast("✓ Subscribed — check your inbox"); };
+
+/* ---------- THEME / LANG ---------- */
+$("themeBtn").onclick=()=>{ const d=document.documentElement.dataset.theme==="dark"?"light":"dark"; document.documentElement.dataset.theme=d; localStorage.setItem("souqly-theme",d); };
+$("langBtn").onclick=()=>{ lang=lang==="en"?"ar":"en"; document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr"; renderNav(); go(idx); };
+
+/* ---------- MEGA MENU ---------- */
+const mega=$("mega"); let megaT;
+const MLIST = Object.keys(MEGA_IMG);
+$("mList").innerHTML = MLIST.map(n=>`<a href="#" data-cat="${n}"><img src="${U(MEGA_IMG[n],80)}" alt="" loading="lazy">${n}</a>`).join("");
+function showMega(n){
+  const m=MEGA[n]||generic(n);
+  document.querySelectorAll("#mList a").forEach(a=>a.classList.toggle("on",a.dataset.cat===n));
+  $("mCols").innerHTML=m.slice(0,3).map(([h,...l])=>`<div><h5>${h}</h5>${l.map(x=>`<a href="#">${x}</a>`).join("")}</div>`).join("");
+  $("mPromo").style.backgroundImage=`url(${U(MEGA_IMG[n]||"fashion",700)})`; $("mPromo").innerHTML=`<div><b>${m[3]}</b>Shop now →</div>`;
+  mega.classList.add("open"); $("allCat").classList.add("on"); clearTimeout(megaT);
+}
+function closeMega(){ mega.classList.remove("open"); $("allCat").classList.remove("on"); document.querySelectorAll("#cats a").forEach(x=>x.classList.remove("on")); }
+$("allCat").onclick=()=>mega.classList.contains("open")?closeMega():showMega("Electronics");
+if (matchMedia("(hover:hover)").matches){
+  $("cats").addEventListener("mouseover",e=>{ const a=e.target.closest("a"); if(!a) return; const k=a.dataset.key; document.querySelectorAll("#cats a").forEach(x=>x.classList.toggle("on",x===a));
+    if(MEGA_IMG[k]) showMega(k); else { clearTimeout(megaT); megaT=setTimeout(closeMega,120); } });
+  $("mList").addEventListener("mouseover",e=>{ const a=e.target.closest("a"); if(a) showMega(a.dataset.cat); });
+  $("nav").addEventListener("mouseleave",()=>{ megaT=setTimeout(closeMega,180); });
+  mega.addEventListener("mouseenter",()=>clearTimeout(megaT));
+}
+document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{ const r=document.documentElement.dir==="rtl"?-1:1; $("cats").scrollBy({left:300*b.dataset.nav*r}); });
+
+/* ---------- SEARCH ---------- */
+const q=$("q"),sug=$("suggest"),terms=["iPhone","Perfumes","Air fryer","Sneakers","Abaya","TVs","Headphones"],recent=["wireless earbuds","school bag"];
+let ti=0; const setPh=()=>q.placeholder=`${T[lang].ph} “${terms[ti]}”`; setPh();
+setInterval(()=>{ if(document.activeElement!==q){ ti=(ti+1)%terms.length; setPh(); } },2600);
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function showSuggest(){
+  const v=q.value.trim(); let h;
+  if(!v) h=`<h6>Recent searches</h6><div class="chips">${recent.map(r=>`<a href="#" class="chip">🕘 ${r}</a>`).join("")}</div><h6>Trending now</h6><div class="chips">${terms.map(r=>`<a href="#" class="chip">🔥 ${r}</a>`).join("")}</div>`;
+  else { const rx=new RegExp(esc(v),"ig"),seen=new Set(); const hits=Object.values(P).filter(p=>p.name.match(rx)&&!seen.has(p.name)&&seen.add(p.name)).slice(0,6);
+    h = hits.length?`<h6>Products</h6>`+hits.map(p=>`<a href="#" class="s-item"><img src="${U(p.img,120)}" alt=""><span>${p.name.replace(rx,m=>`<mark>${m}</mark>`)}</span><b>AED ${fmt(p.price)}</b></a>`).join("")
+      : `<div style="padding:12px;color:var(--muted);font-size:14px">No results for “${v.replace(/</g,"&lt;")}”. Try “phone”, “watch” or “bag”.</div>`; }
+  sug.innerHTML=h; sug.classList.add("open"); $("searchBox").classList.add("focus");
+}
+function closeSuggest(){ sug.classList.remove("open"); $("searchBox").classList.remove("focus"); }
+q.addEventListener("focus",showSuggest); q.addEventListener("input",showSuggest);
+document.addEventListener("click",e=>{ if(!$("searchWrap").contains(e.target)) closeSuggest(); });
+sug.addEventListener("click",e=>{ const c=e.target.closest(".chip"); if(c){ q.value=c.textContent.replace(/^\S+\s/,""); showSuggest(); q.focus(); } });
+$("micBtn").onclick=()=>{ const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){ toast("Voice search isn't supported in this browser"); return; }
+  const r=new SR(); r.lang=lang==="ar"?"ar-AE":"en-US"; $("micBtn").classList.add("rec"); toast("🎙️ Listening…");
+  r.onresult=ev=>{ q.value=ev.results[0][0].transcript; showSuggest(); }; r.onend=()=>$("micBtn").classList.remove("rec"); r.onerror=()=>{ $("micBtn").classList.remove("rec"); toast("Couldn't hear that — try again"); }; r.start(); };
+$("camBtn").onclick=()=>$("camFile").click();
+$("camFile").onchange=e=>{ if(e.target.files[0]) toast("📷 Image search is a demo in this prototype"); e.target.value=""; };
+
+/* ---------- HERO SLIDER ---------- */
+const slides=$("slides"),n=SLIDES.length; let idx=0,paused=false;
+function go(i){ idx=(i+n)%n; const s=document.documentElement.dir==="rtl"?1:-1; slides.style.transform=`translateX(${s*idx*100}%)`;
+  [...slides.children].forEach((el,j)=>el.classList.toggle("on",j===idx)); [...$("dots").children].forEach((d,j)=>d.classList.toggle("on",j===idx)); }
+$("dots").onclick=e=>e.target.dataset.i&&go(+e.target.dataset.i);
+setInterval(()=>!paused&&go(idx+1),4800);
+$("pauseBtn").onclick=()=>{ paused=!paused; $("pauseBtn").textContent=paused?"▶":"❚❚"; };
+let sx=null; $("slider").addEventListener("pointerdown",e=>sx=e.clientX);
+$("slider").addEventListener("pointerup",e=>{ if(sx==null) return; const d=e.clientX-sx; if(Math.abs(d)>40) go(idx+(d<0?1:-1)*(lang==="ar"?-1:1)); sx=null; });
+
+/* ---------- ROW ARROWS ---------- */
+document.querySelectorAll("[data-scroll]").forEach(b=>b.onclick=()=>{ const r=$(b.dataset.scroll),d=document.documentElement.dir==="rtl"?-1:1; r.scrollBy({left:r.clientWidth*.8*b.dataset.dir*d}); });
+const rows=[...document.querySelectorAll(".row,.strip-row")];
+const sync=()=>rows.forEach(r=>{ const p=r.parentElement,l=p.querySelector(".arrow.l"),rr=p.querySelector(".arrow.r"); if(!l) return; const x=Math.abs(r.scrollLeft); l.disabled=x<4; rr.disabled=x+r.clientWidth>=r.scrollWidth-4; });
+rows.forEach(r=>r.addEventListener("scroll",sync,{passive:true})); addEventListener("resize",sync); sync();
+
+/* ---------- TIMER ---------- */
+function tick(){ const now=new Date(),end=new Date(now); end.setHours(23,59,59,999); const s=Math.floor((end-now)/1000),p=v=>String(v).padStart(2,"0");
+  $("bigTimer").innerHTML=`<div>${p(s/3600|0)}<small>HOURS</small></div><div>${p((s%3600)/60|0)}<small>MINS</small></div><div>${p(s%60)}<small>SECS</small></div>`; }
+tick(); setInterval(tick,1000);
+
+/* ---------- REVEAL / SCROLL ---------- */
+const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }),{threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+addEventListener("scroll",()=>{ $("hdr").classList.toggle("scrolled",scrollY>8); $("totop").classList.toggle("show",scrollY>900); },{passive:true});
+$("totop").onclick=()=>scrollTo({top:0});
+</script>
+</body>
+</html>
