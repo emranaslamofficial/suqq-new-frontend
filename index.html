@@ -14,7 +14,7 @@
    THEME
    ========================================================= */
 :root{
-  --brand:#ff6712; --brand-deep:#f04d00; --brand-hot:#ff3d00; --brand-soft:#fff1e6; --brand-glow:rgba(255,103,18,.4);
+  --brand:#ff6712; --brand-deep:#f04d00; --header:#ffc9a3; --brand-hot:#ff3d00; --brand-soft:#fff1e6; --brand-glow:rgba(255,103,18,.4);
   --red:#e8111f; --red-deep:#a10d16; --ink:#191919; --green:#16a34a; --purple:#5b2bd6; --star:#16a34a;
   --bg:#ffffff; --surface:#ffffff; --soft:#f6f6f8; --soft-2:#ededf0; --text:#191919; --muted:#6b7280; --line:#e9e9ee;
   --shadow-sm:0 1px 3px rgba(16,24,40,.08); --shadow:0 14px 30px -10px rgba(16,24,40,.22); --shadow-brand:0 10px 24px -8px var(--brand-glow);
@@ -63,7 +63,7 @@ svg{flex-shrink:0}
 .ticker span{display:inline-flex;align-items:center;gap:8px}
 header{position:sticky;top:0;z-index:60;transition:box-shadow .25s}
 header.scrolled{box-shadow:0 8px 24px -12px rgba(0,0,0,.35)}
-.top{background:var(--brand);color:#111}
+.top{background:var(--header);color:#111;border-bottom:1px solid rgba(0,0,0,.06)}
 .top .wrap{display:flex;align-items:center;gap:16px;height:70px}
 .burger{display:none}
 .logo{display:flex;align-items:center;gap:7px;font-weight:900;font-size:29px;letter-spacing:-1.4px;color:#111}
@@ -97,7 +97,7 @@ header.scrolled{box-shadow:0 8px 24px -12px rgba(0,0,0,.35)}
 .ib{height:42px;min-width:40px;padding:0 8px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;position:relative;font-size:14px;font-weight:700;white-space:nowrap}
 .ib:hover{background:rgba(0,0,0,.08)}
 .ib .ic{width:21px;height:21px}
-.badge{position:absolute;top:2px;inset-inline-start:22px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#111;color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;border:2px solid var(--brand)}
+.badge{position:absolute;top:2px;inset-inline-start:22px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#111;color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;border:2px solid var(--header)}
 .badge[hidden]{display:none}
 .badge.pop{animation:bpop .4s}
 @keyframes bpop{50%{transform:scale(1.45)}}
@@ -144,14 +144,14 @@ header.scrolled{box-shadow:0 8px 24px -12px rgba(0,0,0,.35)}
 .slide{min-width:100%;height:100%;position:relative;padding:22px 22px 0;overflow:hidden;display:flex;flex-direction:column}
 .slide .sticker{font-size:50px;margin-top:4px;align-self:flex-start}
 .slide .sub{font-weight:900;font-size:22px;margin-top:14px;line-height:1.15;max-width:48%;position:relative;z-index:3;text-shadow:0 2px 8px rgba(0,0,0,.25)}
-.slide .sub em{font-style:normal;background:#111;color:#fff;padding:2px 8px;border-radius:6px}
+.slide .sub em{white-space:nowrap;font-style:normal;background:#111;color:#fff;padding:2px 8px;border-radius:6px}
 .slide .pics{position:absolute;inset-inline-end:10px;bottom:46px;width:50%;height:50%}
 .pics img{position:absolute;object-fit:cover;border-radius:16px;border:4px solid #fff;box-shadow:0 18px 30px -12px rgba(0,0,0,.45)}
 .pics .p1{width:52%;height:100%;inset-inline-start:24%;top:0;z-index:2}
 .pics .p2{width:38%;height:70%;inset-inline-start:0;top:16%;transform:rotate(-8deg)}
 .pics .p3{width:38%;height:70%;inset-inline-end:0;top:20%;transform:rotate(8deg)}
 .slide .drops{position:absolute;left:0;right:0;bottom:0;height:34px;background:var(--red);color:#ffe14d;font-weight:900;font-size:14px;display:flex;align-items:center;transform:none;z-index:4;letter-spacing:.3px}
-.slide .drops > div{animation-duration:12s}
+.slide .drops > div{animation:none}
 .slide.on .anim{animation:popin .6s var(--ease) both}
 .slide.on .anim:nth-child(2){animation-delay:.08s}
 .slide.on .anim:nth-child(3){animation-delay:.16s}
@@ -541,8 +541,6 @@ footer{margin-top:34px;background:var(--soft);border-top:1px solid var(--line)}
 </head>
 <body>
 
-<!-- ================= TICKER ================= -->
-<div class="ticker marquee" aria-label="Offers"><div id="tick"></div></div>
 
 <!-- ================= HEADER ================= -->
 <header id="hdr">
@@ -622,7 +620,7 @@ footer{margin-top:34px;background:var(--soft);border-top:1px solid var(--line)}
     <div class="hcol">
       <a href="#" class="tile bank">
         <div>
-          <small style="font-weight:800;opacity:.85;font-size:11.5px;letter-spacing:.5px">🏦 PARTNER BANK</small>
+          <small style="font-weight:800;opacity:.85;font-size:11.5px;letter-spacing:.5px">PARTNER BANK</small>
           <div style="font-size:22px;font-weight:900;line-height:1.05;margin-top:3px">Extra 15% off*</div>
           <span class="code" data-code="BANK50" style="margin-top:7px;padding:4px 9px">Code: <b>BANK50</b> ⧉</span>
         </div>
@@ -680,7 +678,7 @@ footer{margin-top:34px;background:var(--soft);border-top:1px solid var(--line)}
   <!-- ================= DEALS OF THE DAY ================= -->
   <section class="dotd reveal">
     <div>
-      <span class="ribbon" style="font-size:14px">⚡ Deals of the day</span>
+      <span class="ribbon" style="font-size:14px">Deals of the day</span>
       <h2 style="margin-top:16px">Today only.<br><span>Gone at midnight.</span></h2>
       <p class="lead">Fresh price drops every 24 hours. Once they're gone, they're gone.</p>
       <div class="bigtimer" id="bigTimer"></div>
@@ -745,7 +743,7 @@ footer{margin-top:34px;background:var(--soft);border-top:1px solid var(--line)}
   </section>
 
   <div class="app reveal rays" style="--rx:95%;--ry:50%">
-    <div><h3>Get AED 25 off your first app order 📱</h3><p>Plus early access to Orange Friday drops.</p></div>
+    <div><h3>Get AED 25 off your first app order</h3><p>Plus early access to Orange Friday drops.</p></div>
     <form class="news" id="newsForm"><input type="email" placeholder="Your email address" aria-label="Email" required><button>Subscribe</button></form>
   </div>
 
@@ -780,7 +778,7 @@ footer{margin-top:34px;background:var(--soft);border-top:1px solid var(--line)}
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Cart">
-  <div class="d-head"><h3>Your Cart 🛒</h3><button id="closeCart" aria-label="Close" style="font-size:28px;line-height:1">×</button></div>
+  <div class="d-head"><h3>Your Cart</h3><button id="closeCart" aria-label="Close" style="font-size:28px;line-height:1">×</button></div>
   <div class="d-body" id="cartBody"></div>
   <div class="d-foot"><div class="tot"><span>Subtotal</span><b id="subtotal">AED 0</b></div><button class="checkout">Checkout</button></div>
 </aside>
@@ -889,14 +887,13 @@ const REASONS = [["Grocery","Top deals, wide selection","grocery"],["Bestsellers
 const COUPONS = [["phone2","B3GET10","Buy 3 Get 10% OFF","On mobile accessories"],["laptop","STATION15","Extra 15% Cashback","On laptops & stationery"],["iphone","SALE200","Extra AED 200 off","On mobiles"],["perfume","SCENT15","15% Cashback","On fragrances, up to AED 100"],["watch","WATCH20","Extra 20% off","On smartwatches"],["speaker","AUDIO10","10% Cashback","On audio"]];
 const FASHION = [["fashion","Min. 60% off","Winter edit"],["bag","Up to 70% off","Handbags"],["sneakers","From AED 99","Sneakers"],["sunglasses","Up to 50% off","Eyewear"],["beauty","Buy 2 get 1","Make-up"],["tshirt","From AED 29","Basics"]];
 const BRANDS = [["Lumio","#2563eb"],["NOVA","var(--text)"],["kettle&co","#dc2626"],["Aurum","#b45309"],["ZENTRA","#047857"],["pixelwave","#7c3aed"],["Oasis","#0891b2"],["Bloom","#db2777"]];
-const TICK = ["🔥 <b>ORANGE FRIDAY</b> — up to 80% off","🎟️ Extra 15% with code <b>FIRST15</b>","🚚 <b>Free delivery</b> over AED 100","⚡ Deals of the day end at <b>midnight</b>","💳 <b>0% installments</b> on 2,000+ items","🎁 <b>AED 25 off</b> your first app order"];
 
 /* ---------- I18N ---------- */
 const T = {
   en:{deliverTo:"Deliver to",search:"Search",allCats:"All",login:"Log in",orders:"Orders",wishlist:"Wishlist",cart:"Cart",lang:"العربية",ph:"Search for",
-      nav:["🔥 Orange Friday","Electronics","Beauty & Fragrance","Home & Kitchen","Grocery","Men's Fashion","Women's Fashion","Mobiles","Toys","Sports & Outdoors","Health","Automotive"]},
+      nav:["Orange Friday","Electronics","Beauty & Fragrance","Home & Kitchen","Grocery","Men's Fashion","Women's Fashion","Mobiles","Toys","Sports & Outdoors","Health","Automotive"]},
   ar:{deliverTo:"التوصيل إلى",search:"بحث",allCats:"الكل",login:"دخول",orders:"الطلبات",wishlist:"المفضلة",cart:"السلة",lang:"English",ph:"ابحث عن",
-      nav:["🔥 الجمعة البرتقالية","الإلكترونيات","الجمال والعطور","المنزل والمطبخ","البقالة","أزياء رجالية","أزياء نسائية","الهواتف","الألعاب","الرياضة","الصحة","السيارات"]}
+      nav:["الجمعة البرتقالية","الإلكترونيات","الجمال والعطور","المنزل والمطبخ","البقالة","أزياء رجالية","أزياء نسائية","الهواتف","الألعاب","الرياضة","الصحة","السيارات"]}
 };
 let lang = "en";
 
@@ -907,7 +904,6 @@ const toast = m => { const el=$("toast"); el.textContent=m; el.classList.add("sh
 const HEART = `<svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
 
 /* ---------- RENDER ---------- */
-$("tick").innerHTML = [...TICK,...TICK].map(t=>`<span>${t}</span>`).join("");
 function renderNav(){
   const t=T[lang];
   $("cats").innerHTML = t.nav.map((c,i)=>`<a href="#" data-key="${T.en.nav[i]}" class="${i?'':'hot'}">${c}</a>`).join("");
@@ -944,14 +940,14 @@ const card = p => {
     <div class="p-name">${p.name}</div>
     <div class="rating"><span class="st">★</span><b>${p.rating}</b>(${p.count})</div>
     <div class="price">AED<b>${fmt(p.price)}</b><s>${fmt(p.was)}</s><span class="pct">${pct}%</span></div>
-    <div class="chiprow">${p.fast?'<span class="fast">⚡ GET IN 1 HR 25 MINS</span>':'<span class="xp"><i>express</i><span>Tomorrow</span></span>'}</div></div>`;
+    <div class="chiprow">${p.fast?'<span class="fast">GET IT IN 1 HR 25 MINS</span>':'<span class="xp"><i>express</i><span>Tomorrow</span></span>'}</div></div>`;
 };
 $("cRow").innerHTML = clearance.map(card).join("");
 $("rRow").innerHTML = recommended.map(card).join("");
 $("eRow").innerHTML = electronics.map(card).join("");
 
 const [sp,...dg] = dotd;
-$("spot").innerHTML = `<img src="${U(sp.img,300)}" alt=""><div style="flex:1;min-width:0"><span class="pct">-${Math.round((1-sp.price/sp.was)*100)}%</span><h4>${sp.name}</h4><div class="pr">AED ${sp.price}<s>${sp.was}</s></div><div class="sold"><i style="width:${sp.sold}%"></i></div><div class="sold-t">🔥 ${sp.sold}% claimed — hurry!</div><div class="qty" data-qty="${sp.id}" style="position:static;display:inline-flex;margin-top:8px"></div></div>`;
+$("spot").innerHTML = `<img src="${U(sp.img,300)}" alt=""><div style="flex:1;min-width:0"><span class="pct">-${Math.round((1-sp.price/sp.was)*100)}%</span><h4>${sp.name}</h4><div class="pr">AED ${sp.price}<s>${sp.was}</s></div><div class="sold"><i style="width:${sp.sold}%"></i></div><div class="sold-t">${sp.sold}% claimed</div><div class="qty" data-qty="${sp.id}" style="position:static;display:inline-flex;margin-top:8px"></div></div>`;
 $("dGrid").innerHTML = dg.map(p=>`<div class="dg"><div class="im"><img loading="lazy" src="${U(p.img,360)}" alt=""><span>-${Math.round((1-p.price/p.was)*100)}%</span><div class="qty" data-qty="${p.id}"></div></div><p>${p.name}</p><b>AED ${p.price}<s>${p.was}</s></b></div>`).join("");
 
 $("cpRow").innerHTML = COUPONS.map(([im,c,t,s])=>`<a href="#" class="cp"><div class="im"><img loading="lazy" src="${U(im,420)}" alt=""><em data-code="${c}">Use Code: <b>${c}</b></em></div><h5>${t}</h5><small>${s}</small></a>`).join("");
@@ -969,9 +965,9 @@ function renderQty(){
 }
 function renderCart(){
   const ids=Object.keys(cart),FREE=100,sub=ids.reduce((s,id)=>s+P[id].price*cart[id],0),left=Math.max(0,FREE-sub);
-  $("cartBody").innerHTML = ids.length?`<div class="ship">${left?`Add <b>AED ${fmt(left)}</b> more for free delivery`:`🎉 You've unlocked <b>free delivery</b>`}<div class="sold"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div></div>`+
+  $("cartBody").innerHTML = ids.length?`<div class="ship">${left?`Add <b>AED ${fmt(left)}</b> more for free delivery`:`You've unlocked <b>free delivery</b>`}<div class="sold"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div></div>`+
     ids.map(id=>`<div class="c-item"><img src="${U(P[id].img,160)}" alt=""><div>${P[id].name}<b>AED ${fmt(P[id].price*cart[id])}</b><div class="qty has"><button data-dec="${id}">−</button><span>${cart[id]}</span><button data-inc="${id}">+</button></div></div></div>`).join("")
-    : `<div class="empty"><div>🛒</div>Your cart is empty.<br>Orange Friday deals are waiting!</div>`;
+    : `<div class="empty">Your cart is empty.<br>Orange Friday deals are waiting!</div>`;
   $("subtotal").textContent="AED "+fmt(sub);
 }
 renderQty(); renderCart();
@@ -984,19 +980,19 @@ $("closeCart").onclick=$("scrim").onclick=()=>openCart(false);
 let wish=0;
 document.addEventListener("click",e=>{
   const t=e.target,inc=t.closest("[data-inc]"),dec=t.closest("[data-dec]");
-  if(inc){ e.preventDefault(); const id=+inc.dataset.inc; if(!cart[id]) toast("✓ Added to cart"); setQty(id,(cart[id]||0)+1); return; }
+  if(inc){ e.preventDefault(); const id=+inc.dataset.inc; if(!cart[id]) toast("Added to cart"); setQty(id,(cart[id]||0)+1); return; }
   if(dec){ e.preventDefault(); setQty(+dec.dataset.dec,(cart[+dec.dataset.dec]||0)-1); return; }
   const h=t.closest(".heart");
-  if(h){ e.preventDefault(); const on=h.classList.toggle("on"); wish+=on?1:-1; $("wishCount").textContent=wish; $("wishCount").hidden=!wish; toast(on?"♥ Saved to wishlist":"Removed from wishlist"); return; }
+  if(h){ e.preventDefault(); const on=h.classList.toggle("on"); wish+=on?1:-1; $("wishCount").textContent=wish; $("wishCount").hidden=!wish; toast(on?"Saved to wishlist":"Removed from wishlist"); return; }
   const c=t.closest("[data-code]");
-  if(c){ e.preventDefault(); navigator.clipboard?.writeText(c.dataset.code); toast(`🎟️ Code ${c.dataset.code} copied`); return; }
+  if(c){ e.preventDefault(); navigator.clipboard?.writeText(c.dataset.code); toast(`Code ${c.dataset.code} copied`); return; }
   if(t.closest('a[href="#"]')) e.preventDefault();
 });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ openCart(false); closeSuggest(); closeMega(); } });
 $("locBtn").onclick=()=>{ const c=prompt("Deliver to which city?",$("locTxt").textContent); if(c) $("locTxt").textContent=c; };
-$("chatBtn").onclick=()=>toast("💬 Live chat: an agent will join shortly");
+$("chatBtn").onclick=()=>toast("Live chat: an agent will join shortly");
 $("burger").onclick=()=>$("catStrip").scrollIntoView();
-$("newsForm").onsubmit=e=>{ e.preventDefault(); e.target.reset(); toast("✓ Subscribed — check your inbox"); };
+$("newsForm").onsubmit=e=>{ e.preventDefault(); e.target.reset(); toast("Subscribed — check your inbox"); };
 
 /* ---------- THEME / LANG ---------- */
 $("themeBtn").onclick=()=>{ const d=document.documentElement.dataset.theme==="dark"?"light":"dark"; document.documentElement.dataset.theme=d; localStorage.setItem("souqly-theme",d); };
@@ -1031,7 +1027,7 @@ setInterval(()=>{ if(document.activeElement!==q){ ti=(ti+1)%terms.length; setPh(
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 function showSuggest(){
   const v=q.value.trim(); let h;
-  if(!v) h=`<h6>Recent searches</h6><div class="chips">${recent.map(r=>`<a href="#" class="chip">🕘 ${r}</a>`).join("")}</div><h6>Trending now</h6><div class="chips">${terms.map(r=>`<a href="#" class="chip">🔥 ${r}</a>`).join("")}</div>`;
+  if(!v) h=`<h6>Recent searches</h6><div class="chips">${recent.map(r=>`<a href="#" class="chip">${r}</a>`).join("")}</div><h6>Trending now</h6><div class="chips">${terms.map(r=>`<a href="#" class="chip">${r}</a>`).join("")}</div>`;
   else { const rx=new RegExp(esc(v),"ig"),seen=new Set(); const hits=Object.values(P).filter(p=>p.name.match(rx)&&!seen.has(p.name)&&seen.add(p.name)).slice(0,6);
     h = hits.length?`<h6>Products</h6>`+hits.map(p=>`<a href="#" class="s-item"><img src="${U(p.img,120)}" alt=""><span>${p.name.replace(rx,m=>`<mark>${m}</mark>`)}</span><b>AED ${fmt(p.price)}</b></a>`).join("")
       : `<div style="padding:12px;color:var(--muted);font-size:14px">No results for “${v.replace(/</g,"&lt;")}”. Try “phone”, “watch” or “bag”.</div>`; }
@@ -1040,12 +1036,12 @@ function showSuggest(){
 function closeSuggest(){ sug.classList.remove("open"); $("searchBox").classList.remove("focus"); }
 q.addEventListener("focus",showSuggest); q.addEventListener("input",showSuggest);
 document.addEventListener("click",e=>{ if(!$("searchWrap").contains(e.target)) closeSuggest(); });
-sug.addEventListener("click",e=>{ const c=e.target.closest(".chip"); if(c){ q.value=c.textContent.replace(/^\S+\s/,""); showSuggest(); q.focus(); } });
+sug.addEventListener("click",e=>{ const c=e.target.closest(".chip"); if(c){ e.preventDefault(); q.value=c.textContent.trim(); showSuggest(); q.focus(); } });
 $("micBtn").onclick=()=>{ const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){ toast("Voice search isn't supported in this browser"); return; }
-  const r=new SR(); r.lang=lang==="ar"?"ar-AE":"en-US"; $("micBtn").classList.add("rec"); toast("🎙️ Listening…");
+  const r=new SR(); r.lang=lang==="ar"?"ar-AE":"en-US"; $("micBtn").classList.add("rec");
   r.onresult=ev=>{ q.value=ev.results[0][0].transcript; showSuggest(); }; r.onend=()=>$("micBtn").classList.remove("rec"); r.onerror=()=>{ $("micBtn").classList.remove("rec"); toast("Couldn't hear that — try again"); }; r.start(); };
 $("camBtn").onclick=()=>$("camFile").click();
-$("camFile").onchange=e=>{ if(e.target.files[0]) toast("📷 Image search is a demo in this prototype"); e.target.value=""; };
+$("camFile").onchange=e=>{ if(e.target.files[0]) toast("Image search is coming soon"); e.target.value=""; };
 
 /* ---------- HERO SLIDER ---------- */
 const slides=$("slides"),n=SLIDES.length; let idx=0,paused=false;
